@@ -3,7 +3,7 @@ export const SITE = {
   title: 'Bilal Abboud',
   url: 'https://santoabboud.github.io',
   bio: 'Multidisciplinary R&D scientist & engineer experienced in lasers, quantum photonics, materials, batteries, and semiconductor/solid-state physics.',
-  eyebrow: 'R&D NOTEBOOK · SAN FRANCISCO',
+  eyebrow: 'R&D NOTEBOOK · SAN FRANCISCO / BERLIN',
   email: 'santoabboud@gmail.com',
   links: {
     github: 'https://github.com/santoabboud',
