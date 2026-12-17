@@ -2,14 +2,26 @@
 import { Image } from 'astro:assets';
 import CategoryGlyph from './CategoryGlyph.astro';
 import { CATEGORIES } from '../config';
-const { project } = Astro.props;
+const { project, cardCount = 3 } = Astro.props;
 const { title, description, category, cover, coverAlt } = project.data;
+// Use the card's rendered width. The fallback accounts for partially filled category grids.
+const sizes = [
+  'auto',
+  cardCount >= 3 && '(min-width: 1130px) 370px',
+  cardCount >= 2 && '(min-width: 760px) min(46vw, 552px)',
+  'min(92vw, 1104px)',
+].filter(Boolean).join(', ');
 ---
 <article class="card">
   <a class="cardlink" href={`/projects/${project.id}/`}>
     <div class="thumbwrap">
       {cover
-        ? <Image src={cover} alt={coverAlt ?? title} widths={[400, 800]} sizes="(max-width: 640px) 100vw, 340px" />
+        ? <Image
+            src={cover} alt={coverAlt ?? title}
+            width={cover.width} height={Math.round(cover.width * 2 / 3)} fit="cover"
+            widths={[540, 768, 960, 1200, 1440, 1920]} sizes={sizes}
+            quality={91} loading="lazy"
+          />
         : <CategoryGlyph category={category} />}
     </div>
     <div class="pad">
