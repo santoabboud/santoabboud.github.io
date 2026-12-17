@@ -4,7 +4,7 @@ description: "I used a strip of polycarbonate bent between four pins to add diff
 category: microscopy
 date: 2026-12-17
 cover: ./cover.webp
-coverAlt: "Colored fringes in the polycarbonate prism between crossed polarizers"
+coverAlt: "The Sanderson prism microscope on its breadboard next to a laptop showing the camera image"
 ---
 
 <div class="dic-article">
@@ -94,8 +94,8 @@ Looking at Fig. 1, I was curious how hard I'd have to press on each of the two i
     <small>The drawing shows 11.2 N per pin for reference. I estimated about 63 N per pin from the fringe spacing in Fig. 1. The interactive comparison requires JavaScript and the stress field.</small>
   </div>
   <div class="strip-sim" hidden>
-    <div class="strip-load"><label for="strip-force">Load per inner pin</label><input id="strip-force" type="range" min="0" max="80" step="0.1" value="63" aria-describedby="strip-estimate"><output for="strip-force" id="strip-newtons">63 N</output></div>
-    <div id="strip-estimate">I didn't measure the load, so the 63 N per pin is an estimate from the fringe spacing in Fig. 1.</div>
+    <div class="strip-load"><label for="strip-force">Load per inner pin</label><input id="strip-force" type="range" min="0" max="80" step="0.1" value="11.2" aria-describedby="strip-estimate"><output for="strip-force" id="strip-newtons">11.2 N</output></div>
+    <div id="strip-estimate">I used 11.2 N per pin in the lever model. Since I didn't measure the load in Fig. 1, the 63 N per pin is an estimate from the fringe spacing.</div>
     <div class="strip-options" role="group" aria-label="Load examples">
       <button type="button" data-load="11.2">11.2 N <span>Lever model</span></button>
       <button type="button" data-load="53.3">53.3 N <span>Four gaps</span></button>
@@ -112,10 +112,10 @@ Looking at Fig. 1, I was curious how hard I'd have to press on each of the two i
     </div>
     <div class="strip-settings">
       <label><input type="checkbox" id="strip-green"> Green channel / 546 nm</label>
-      <label for="strip-view">Full strip <select id="strip-view"><option value="stress">Bending stress</option><option value="crossed">Fringes at 45°</option><option value="parallel">Fringes at 0°</option></select></label>
+      <label for="strip-view">Full strip <select id="strip-view"><option value="crossed" selected>Fringes at 45°</option><option value="parallel">Fringes at 0°</option><option value="stress">Bending stress</option></select></label>
     </div>
     <div class="strip-map">
-      <canvas id="strip-field" width="762" height="127" role="img" aria-label="Longitudinal stress in the strip. In the middle the top edge is in compression and the bottom edge in tension."></canvas>
+      <canvas id="strip-field" width="762" height="127" role="img" aria-label="With the polarizer at 45 degrees, the bands curve towards the outer pins."></canvas>
       <svg viewBox="0 0 762 207" aria-hidden="true">
         <g fill="#868785" stroke="#262826" stroke-width="1.5">
           <circle cx="231" cy="24" r="15.875"/><circle cx="531" cy="24" r="15.875"/>
