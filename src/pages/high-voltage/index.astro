@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import SeriesDrawing from '../../components/SeriesDrawing.astro';
+import { HV_SERIES, HV_SLUGS } from '../../config';
+---
+<Base title="High Voltage" description="Fuse tests with LOD.org and Tesla coil capacitor tests.">
+  <section class="hero" style="padding-top:40px">
+    <h1>High Voltage</h1>
+  </section>
+  <section class="grid" aria-label="Experiment series">
+    {HV_SLUGS.map((slug, index) => (
+      <a class="series" href={`/high-voltage/${slug}/`}>
+        <SeriesDrawing series={slug} />
+        <div class="label">
+          <span class="tag">Series {String(index + 1).padStart(2, '0')}</span>
+          <h2>{HV_SERIES[slug]}</h2>
+          <span aria-hidden="true" class="arrow">→</span>
+        </div>
+      </a>
+    ))}
+  </section>
+</Base>
+
+<style>
+  .series{background:var(--bg); display:flex; flex-direction:column}
+  .series:hover{text-decoration:none}
+  .series:focus-visible{outline-offset:-2px; z-index:1}
+  .label{display:grid; grid-template-columns:1fr auto; column-gap:12px;
+    padding:18px 22px 24px; border-top:1px solid var(--line)}
+  .tag{grid-column:1 / -1}
+  h2{margin:0; font-size:clamp(1.25rem,2.1vw,1.6rem); letter-spacing:-.02em; line-height:1.2}
+  .arrow{grid-column:2; grid-row:2; font-size:1.6rem; line-height:1; color:var(--acc)}
+</style>

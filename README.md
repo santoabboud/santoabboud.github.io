@@ -34,7 +34,7 @@ Create `src/content/projects/<slug>/index.md`:
 ---
 title: "Title"
 description: "One-sentence card text."
-category: lasers   # spectroscopy|microscopy|lasers|night-vision|cameras|batteries|art|simulation-software
+category: lasers   # spectroscopy|microscopy|lasers|night-vision|cameras|batteries|high-voltage|art|simulation-software
 date: 2026-06-15
 cover: ./cover.jpg          # optional; omit → category glyph
 coverAlt: "Alt text"        # required if cover set
@@ -44,6 +44,11 @@ Body in Markdown. Co-locate images in the same folder; run them through
 `python3 scripts/strip_resize.py IMG... --out src/content/projects/<slug>/`
 first (bakes orientation, strips EXIF/GPS, resizes).
 ```
+
+For a High Voltage test, set `category: high-voltage` and add either
+`series: fuse-tests-lod` or `series: tesla-coil-capacitor-tests`.
+Published tests appear under their series, newest first. Keep raw footage
+outside the repository. A draft pushed to GitHub is still public here.
 
 ## Pending tasks
 - [ ] Replace USB2000 hotlinked images per

@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import CategoryGlyph from './CategoryGlyph.astro';
+import SeriesDrawing from './SeriesDrawing.astro';
 import { CATEGORIES } from '../config';
 const { project } = Astro.props;
 const { title, description, category, cover, coverAlt } = project.data;
@@ -10,7 +11,9 @@ const { title, description, category, cover, coverAlt } = project.data;
     <div class="thumbwrap">
       {cover
         ? <Image src={cover} alt={coverAlt ?? title} widths={[400, 800]} sizes="(max-width: 640px) 100vw, 340px" />
-        : <CategoryGlyph category={category} />}
+        : project.data.series
+          ? <SeriesDrawing series={project.data.series} />
+          : <CategoryGlyph category={category} />}
     </div>
     <div class="pad">
       <span class="tag">{CATEGORIES[category].toUpperCase()}</span>
