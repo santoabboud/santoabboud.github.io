@@ -8,7 +8,7 @@ coverAlt: "The 50 mm fiber-optic-plate-bonded photocathode of the XX1332 intensi
 draft: false
 ---
 
-The Mullard / Philips XX1332 is a pretty gigantic Gen 2+ image intensifier tube. It has a 50 mm diameter fiber-optic-plate-bonded photocathode input and a 40 mm diameter fiber-optic-plate-bonded phosphor output screen, which makes it much larger than most tubes. This project builds it into a usable night-vision device.
+With a 50 mm diameter photocathode and a 40 mm diameter phosphor screen, the Mullard / Philips XX1332 is a pretty gigantic Gen 2+ image intensifier tube. Both the photocathode and the phosphor screen are bonded to fiber optic plates.
 
 <figure>
 
@@ -24,7 +24,7 @@ The Mullard / Philips XX1332 is a pretty gigantic Gen 2+ image intensifier tube.
 <figcaption>FIG. 02 — The 40 mm phosphor output screen.</figcaption>
 </figure>
 
-I threw the housing together in Fusion since I needed something quick to test some things out. It is modular, so it takes different objectives on the input and different accessories on the output. There is a 1/4″ thread on the bottom for any standard mount, and a battery compartment that you twist to turn on.
+To try the tube out as a night vision device, I threw together a housing in Fusion and 3D printed it. It's modular, so I can fit different objectives on the input side and different accessories on the output side. There's a 1/4″ mounting thread on the bottom of the housing, and the tube is switched on by rotating the battery compartment.
 
 <figure>
 
@@ -35,9 +35,9 @@ I threw the housing together in Fusion since I needed something quick to test so
 
 <figure>
 
-![The battery compartment, twist to turn on](./battery-compartment.jpg)
+![Rotating battery compartment on the XX1332 housing](./battery-compartment.jpg)
 
-<figcaption>FIG. 04 — Battery compartment; twist to activate.</figcaption>
+<figcaption>FIG. 04. The battery compartment doubles as the power switch.</figcaption>
 </figure>
 
 Here it is running, in the 3D-printed housing with a 100 mm f/1.5 M42 objective:
@@ -53,5 +53,5 @@ Here it is running, in the 3D-printed housing with a 100 mm f/1.5 M42 objective:
   <tr><td>Phosphor output</td><td>40 mm diameter, fiber-optic-plate bonded</td></tr>
   <tr><td>Housing</td><td>3D-printed (Fusion), modular, with swappable objectives &amp; output accessories</td></tr>
   <tr><td>Objective (shown)</td><td>100 mm f/1.5, M42 mount</td></tr>
-  <tr><td>Mounting / power</td><td>1/4″ thread; battery compartment, twist-to-activate</td></tr>
+  <tr><td>Mounting / power</td><td>1/4″ mounting thread, power switched on by rotating the battery compartment</td></tr>
 </table>

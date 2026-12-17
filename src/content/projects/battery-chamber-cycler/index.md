@@ -8,9 +8,9 @@ coverAlt: "Open thermal chamber showing the two-row cell-holder array with balan
 draft: false
 ---
 
-An automated test setup for cycling battery strings inside a thermally-controlled, insulated chamber, built to study cell performance across temperature under realistic, hard duty cycles.
+I built this setup to see how the cells performed at different temperatures while cycling them under heavy loads.
 
-The cell-holder structure carries 6 strings of 7 cells in parallel (42 holders), each holder fitted with high-current, spring-loaded Kelvin (4-wire) pin contacts so the current and voltage-sense paths stay separate. Voltage is measured at the cell, not across the harness. Every holder is individually sensed.
+The array consists of 6 strings of 7 cells in parallel. Each of the 42 holders has spring-loaded Kelvin (4-wire) contacts, which allow me to measure the voltage directly at the terminals of each cell without including the voltage drop along the high-current leads.
 
 <figure>
 
@@ -44,7 +44,7 @@ The whole assembly sits inside a thermally insulated chamber before being connec
 <figcaption>FIG. 04 — Assembly in the insulated chamber, prior to final connection.</figcaption>
 </figure>
 
-Heating is handled by the internal heater-blowers. An empty test run confirmed the chamber's heating capability, reaching **92.8 °C**:
+During a test run with the internal heater-blowers on and no cells installed, I measured **92.8 °C** at the cell holders.
 
 <figure>
 
