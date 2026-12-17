@@ -4,7 +4,8 @@ export const SITE = {
   url: 'https://santoabboud.github.io',
   bio: 'Multidisciplinary R&D scientist & engineer experienced in lasers, quantum photonics, materials, batteries, and semiconductor/solid-state physics.',
   eyebrow: 'R&D NOTEBOOK · SAN FRANCISCO',
-  email: 'santoabboud@gmail.com',
+  email: 'berlinphoton@gmail.com',
+  replyNote: "I don't check this inbox very often, so it may take me a while to get back to you.",
   links: {
     github: 'https://github.com/santoabboud',
     linkedin: 'https://www.linkedin.com/in/bilal-abboud/',

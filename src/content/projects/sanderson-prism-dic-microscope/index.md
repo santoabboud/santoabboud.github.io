@@ -245,7 +245,7 @@ I printed the parts for the prism holder on an Elegoo Centauri Carbon 2 using [S
 
 I printed the prism holder with 100% infill at a nozzle temperature of 320 °C. If I remember correctly, I also tried annealing it afterwards at around 90 to 95 °C for a couple of hours.
 
-For anyone wanting to make one, these are the nominal dimensions from the CAD files.
+For anyone wanting to make one, I've put the [files for the prism holder](https://www.printables.com/model/1963291-sanderson-prism-dic-microscope) on Printables. The dimensions below are the nominal ones from the CAD model.
 
 | Part | Dimensions |
 | --- | --- |
