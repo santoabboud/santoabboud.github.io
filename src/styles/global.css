@@ -115,6 +115,28 @@ a.wordmark:hover{text-decoration:none; opacity:.7}
 .prose pre{background:var(--codebg); border:1px solid var(--line); padding:16px 18px; overflow-x:auto; margin:0 0 1.3em; line-height:1.55}
 .prose pre code{background:none; padding:0; font-size:12.5px}
 .prose hr{border-top:1px solid var(--line-strong); margin:2.4em 0}
+
+/* Sanderson prism article */
+.dic-article{overflow-wrap:break-word}
+.dic-article a{color:var(--acc); text-decoration:underline; text-underline-offset:.16em}
+.dic-article .dic-photo a{display:block}
+.dic-article .dic-photo img,.dic-video video{display:block; width:100%; height:auto; margin:0 0 .65rem}
+.dic-article .portrait{max-width:438px}
+.dic-article figcaption,.dic-article .video-links{font-size:.875rem; line-height:1.55; color:#4b4a47; letter-spacing:normal}
+.dic-video video{aspect-ratio:16/9; background:var(--rulebg)}
+.dic-video .video-links{display:flex; align-items:center; flex-wrap:wrap; gap:.3em 1em; margin-top:.4em}
+.dic-video .video-links a{padding:.35em 0}
+.dic-article table{width:100%; border-collapse:collapse; font-size:.94rem; margin-bottom:1.5rem}
+.dic-article :is(th,td){padding:.55em .6em; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+.dic-article th{background:var(--panel2)}
+.dic-article :is(th,td):first-child{width:40%}
+.dic-math{margin:2em 0; border-block:1px solid var(--line-strong); scroll-margin-top:6rem}
+.dic-math summary{padding:1em 0; font-weight:600; cursor:pointer; color:var(--acc)}
+.dic-math summary span{display:inline-block; font-size:.9em; margin-left:.6em; color:var(--text); font-weight:400}
+.dic-math .dic-equation{border-left:3px solid var(--acc); padding:.3em .8em; font:1.3rem/1.5 Georgia,serif}
+.dic-gallery{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr)); gap:1.6rem 1rem}
+.dic-gallery .dic-photo{margin:0; max-width:none}
+.dic-gallery .dic-photo img{aspect-ratio:4/3; object-fit:contain; background:var(--panel2)}
 .prose blockquote{margin:0 0 1.15em; padding:2px 0 2px 18px; border-left:2px solid var(--line-strong); color:var(--muted)}
 .meta-line{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:0 0 30px}
 .meta-line .tag{margin:0 10px 0 0}
