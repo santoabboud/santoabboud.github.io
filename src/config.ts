@@ -10,6 +10,7 @@ export const SITE = {
     github: 'https://github.com/santoabboud',
     linkedin: 'https://www.linkedin.com/in/bilal-abboud/',
     youtube: 'https://youtube.com/@ebislab',
+    printables: 'https://www.printables.com/@ebi_2093941',
   },
   /** GoatCounter site code (the MYCODE in https://MYCODE.goatcounter.com).
    *  Empty string disables analytics entirely. Sign up at goatcounter.com,
