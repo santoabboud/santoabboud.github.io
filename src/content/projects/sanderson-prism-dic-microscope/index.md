@@ -20,8 +20,8 @@ In 2005, [S. R. Sanderson](https://doi.org/10.1063/1.2132271) showed that a tran
 Since the light in my setup passes through the prism twice, I could get away with just one. I cut a 6″ × 1″ strip off a sheet of ¼″ polycarbonate and bent it between four pins in a 3D printed holder. The strip cost less than a dollar and I didn't have to grind or polish either face. Turning a screw changes the bend in the strip and with it the splitting angle. This allowed me to use the same prism with my 5×, 10× and 20× objectives.
 
 <figure class="dic-photo">
-  <a href="/media/sanderson-prism/fringes.webp"><img src="/media/sanderson-prism/fringes.webp" srcset="/media/sanderson-prism/fringes-small.webp 860w, /media/sanderson-prism/fringes.webp 1920w" sizes="min(92vw, 1104px)" width="1920" height="1086" alt="Loaded polycarbonate bar with straight colored fringes in the central window and curved fringes near the supports" fetchpriority="high"></a>
-  <figcaption>Fig. 1. The Sanderson prism between crossed polarizers. The microscope looks through the center of the strip, where the fringes are nearly straight and evenly spaced.</figcaption>
+  <a href="/media/sanderson-prism/fringes.webp"><img src="/media/sanderson-prism/fringes.webp" srcset="/media/sanderson-prism/fringes-small.webp 860w, /media/sanderson-prism/fringes.webp 1920w" sizes="min(92vw, clamp(47rem, 66vw, 56rem))" width="1920" height="1086" alt="Loaded polycarbonate bar with straight colored fringes in the central window and curved fringes near the supports" fetchpriority="high"></a>
+  <figcaption>Fig. 1. The Sanderson prism between crossed polarizers. The microscope looks through the center of the strip, where the fringes are fairly straight.</figcaption>
 </figure>
 
 ## How does DIC work?
@@ -37,7 +37,7 @@ The resulting image looks remarkably like a surface illuminated from one side. I
 ## The optical setup
 
 <figure class="dic-photo">
-  <a href="/media/sanderson-prism/microscope.webp"><img src="/media/sanderson-prism/microscope.webp" srcset="/media/sanderson-prism/microscope-small.webp 860w, /media/sanderson-prism/microscope.webp 1920w" sizes="min(92vw, 1104px)" width="1920" height="1440" alt="The assembled microscope on the breadboard with the camera image on a laptop" loading="lazy" decoding="async"></a>
+  <a href="/media/sanderson-prism/microscope.webp"><img src="/media/sanderson-prism/microscope.webp" srcset="/media/sanderson-prism/microscope-small.webp 860w, /media/sanderson-prism/microscope.webp 1920w" sizes="min(92vw, clamp(47rem, 66vw, 56rem))" width="1920" height="1440" alt="The assembled microscope on the breadboard with the camera image on a laptop" loading="lazy" decoding="async"></a>
   <figcaption>Fig. 2. The microscope on its stand with the sample on an XYZ stage.</figcaption>
 </figure>
 
@@ -62,38 +62,143 @@ To give you an idea of the angles involved, [Rathi et al. report about 69 µrad]
 By adjusting the load on their polycarbonate bar, Rathi et al. set the splitting angle to about 65 µrad, quite close to that of the Olympus prism.
 
 <figure class="dic-photo">
-  <a href="/media/sanderson-prism/sheet-stress.webp"><img src="/media/sanderson-prism/sheet-stress.webp" srcset="/media/sanderson-prism/sheet-stress-small.webp 860w, /media/sanderson-prism/sheet-stress.webp 1920w" sizes="min(92vw, 1104px)" width="1920" height="1440" alt="A strip of polycarbonate held in front of a polarized display" loading="lazy" decoding="async"></a>
+  <a href="/media/sanderson-prism/sheet-stress.webp"><img src="/media/sanderson-prism/sheet-stress.webp" srcset="/media/sanderson-prism/sheet-stress-small.webp 860w, /media/sanderson-prism/sheet-stress.webp 1920w" sizes="min(92vw, clamp(47rem, 66vw, 56rem))" width="1920" height="1440" alt="A strip of polycarbonate held in front of a polarized display" loading="lazy" decoding="async"></a>
   <figcaption>Fig. 3. A quick check of the polycarbonate before mounting it. An LCD makes for a convenient source of polarized light.</figcaption>
 </figure>
 
 If you've ever looked at a piece of injection molded plastic in front of an LCD through a pair of polarized sunglasses, you've probably seen the colored patterns due to stresses frozen into the plastic. For this application I'd much prefer as little of that as possible to start with, as I'd like to introduce the stress myself and have some control over it.
 
 <figure class="dic-photo">
-  <a href="/media/sanderson-prism/bar-and-pins.webp"><img src="/media/sanderson-prism/bar-and-pins.webp" srcset="/media/sanderson-prism/bar-and-pins-small.webp 860w, /media/sanderson-prism/bar-and-pins.webp 1920w" sizes="min(92vw, 1104px)" width="1920" height="1148" alt="Four gauge pins and a polycarbonate bar in the printed tray" loading="lazy" decoding="async"></a>
+  <a href="/media/sanderson-prism/bar-and-pins.webp"><img src="/media/sanderson-prism/bar-and-pins.webp" srcset="/media/sanderson-prism/bar-and-pins-small.webp 860w, /media/sanderson-prism/bar-and-pins.webp 1920w" sizes="min(92vw, clamp(47rem, 66vw, 56rem))" width="1920" height="1148" alt="Four gauge pins and a polycarbonate bar in the printed tray" loading="lazy" decoding="async"></a>
   <figcaption>Fig. 4. Trial fit of the bar and pins. The pins are still full length here.</figcaption>
 </figure>
 
+The pins bend the strip edgewise, with the light passing through the ¼″ thickness of the polycarbonate. If I bent it the way you'd normally bend a ruler, each ray would pass through material in tension and then material in compression. To a first approximation the two contributions would cancel.
+
+<details class="dic-math">
+<summary>Why bend the strip edgewise?</summary>
 <figure class="dic-photo">
-  <a href="/media/sanderson-prism/four-point-bending.svg"><img src="/media/sanderson-prism/four-point-bending.svg" width="1000" height="510" alt="Pin positions and bending directions viewed along the optical axis" loading="lazy" decoding="async"></a>
-  <figcaption>Fig. 5. The four pins bear on the narrow edges of the bar. The center of the optical path is indicated in violet.</figcaption>
+  <div class="dic-pair dic-rays">
+    <a href="/media/sanderson-prism/edgewise.webp"><img src="/media/sanderson-prism/edgewise.webp" width="677" height="461" alt="Edgewise bend. Each ray stays at one longitudinal stress through the thickness, but the stress differs from ray to ray." loading="lazy"></a>
+    <a href="/media/sanderson-prism/flatwise.webp"><img src="/media/sanderson-prism/flatwise.webp" width="458" height="461" alt="Flatwise bend. Each ray passes through both tension and compression." loading="lazy"></a>
+  </div>
+  <figcaption>Cross sections through the middle of the strip. The arrows show the direction of the light, with red indicating tension and blue compression. In the first drawing, moving the beam across the strip changes the retardation. In the second, each ray goes through both halves of the bend. The thickness is exaggerated in both drawings.</figcaption>
 </figure>
+</details>
 
-The four pins bend the strip edgewise, in the plane of Fig. 5, with the light passing through the ¼″ thickness of the strip. If I bent it the way you'd normally bend a ruler, the light would pass through material in tension and then material in compression, so the two contributions would cancel to first order.
+Looking at Fig. 1, I was curious how hard I'd have to press on each of the two inner pins to get the fringes that close together. If you look at just the green channel of the photograph, you'll notice that the first two dark bands at the top are about twice as far apart as the last two at the bottom.
 
-With the load shared equally between the inner pins, the [bending moment is constant](https://www.purdue.edu/freeform/statics/wp-content/uploads/sites/13/2019/12/Lec37-class.pdf#page=9) between the two inner pins. In this section the longitudinal stress varies approximately linearly across the width of the strip, from compression on one edge through zero at the neutral axis to tension on the other edge.
+<figure id="figure-5">
+  <div class="dic-photo" id="strip-static">
+    <a href="/media/sanderson-prism/four-point-bending.svg"><img src="/media/sanderson-prism/four-point-bending.svg" width="1000" height="550" alt="Calculated bending stress at 11.2 N per pin, with the upper edge in compression and the lower edge in tension." loading="lazy"></a>
+    <small>The drawing shows 11.2 N per pin for reference. I estimated about 63 N per pin from the fringe spacing in Fig. 1. The interactive comparison requires JavaScript and the stress field.</small>
+  </div>
+  <div class="strip-sim" hidden>
+    <div class="strip-load"><label for="strip-force">Load per inner pin</label><input id="strip-force" type="range" min="0" max="80" step="0.1" value="63" aria-describedby="strip-estimate"><output for="strip-force" id="strip-newtons">63 N</output></div>
+    <div id="strip-estimate">I didn't measure the load, so the 63 N per pin is an estimate from the fringe spacing in Fig. 1.</div>
+    <div class="strip-options" role="group" aria-label="Load examples">
+      <button type="button" data-load="11.2">11.2 N <span>Lever model</span></button>
+      <button type="button" data-load="53.3">53.3 N <span>Four gaps</span></button>
+      <button type="button" data-load="63">63 N <span>Three gaps</span></button>
+    </div>
+    <div class="strip-windows">
+      <div><span id="strip-photo-label">Fig. 1 · Center window</span>
+        <div class="strip-crop">
+          <img src="/media/sanderson-prism/window.webp" width="320" height="254" alt="Center window in the photograph, corrected for perspective. The upper bands are further apart." loading="lazy">
+          <img hidden src="/media/sanderson-prism/window-green.webp" width="320" height="254" alt="Green channel of the same photograph, with ticks at the five dark bands." loading="lazy">
+        </div>
+      </div>
+      <div><span id="strip-model-label">Simulation · 45°</span><canvas id="strip-model" width="320" height="254" role="img" aria-labelledby="strip-model-label" aria-describedby="strip-values"></canvas></div>
+    </div>
+    <div class="strip-settings">
+      <label><input type="checkbox" id="strip-green"> Green channel / 546 nm</label>
+      <label for="strip-view">Full strip <select id="strip-view"><option value="stress">Bending stress</option><option value="crossed">Fringes at 45°</option><option value="parallel">Fringes at 0°</option></select></label>
+    </div>
+    <div class="strip-map">
+      <canvas id="strip-field" width="762" height="127" role="img" aria-label="Longitudinal stress in the strip. In the middle the top edge is in compression and the bottom edge in tension."></canvas>
+      <svg viewBox="0 0 762 207" aria-hidden="true">
+        <g fill="#868785" stroke="#262826" stroke-width="1.5">
+          <circle cx="231" cy="24" r="15.875"/><circle cx="531" cy="24" r="15.875"/>
+          <circle cx="36" cy="183" r="15.875"/><circle cx="726" cy="183" r="15.875"/>
+        </g>
+        <g stroke="#262826" fill="none" stroke-width="1.8">
+          <path d="M253 24H328M434 24H509M58 183H320M442 183H704"/>
+          <rect x="301" y="40" width="160" height="127" stroke="white" stroke-width="4" stroke-dasharray="7 6"/>
+          <rect x="301" y="40" width="160" height="127" stroke-dasharray="7 6"/>
+        </g>
+        <g fill="#16181a" text-anchor="middle" font-family="Arial,sans-serif" font-size="24"><text x="381" y="32">60 mm</text><text x="381" y="191">138 mm</text></g>
+      </svg>
+    </div>
+    <div id="strip-legend"><span>−5 MPa</span><span>0</span><span>+5 MPa</span></div>
+    <div id="strip-values" aria-live="polite" aria-atomic="true"></div>
+    <div id="strip-context"></div>
+  </div>
+  <figcaption>Fig. 5. I vibecoded a little simulator to show how the stress-induced fringes change with the load on the pins. The dashed box marks the 32 mm wide opening in the tray. Try switching from 45° to 0° with the polarizers crossed and watch what happens between the inner pins.</figcaption>
+</figure>
+<script defer src="/media/sanderson-prism/fringes.js"></script>
 
-Due to the [photoelastic effect](https://www.quekett.org/wp-content/uploads/2021/01/Rathi-DIC-plastic-Sanderson-prisms.pdf#page=2), the refractive index varies across the width of the strip. Going from one edge to the other, it increases for one polarization and decreases for the other. This gives me much the same relative tilt between the two wavefronts as I'd get with the quartz wedges, even though the strip is of practically constant thickness.
+<details class="dic-math" id="fringe-estimate">
+<summary>How I estimated the load from Fig. 1</summary>
 
-In Fig. 1 you can see how the fringes curve towards the ends of the strip. I only use the section between the inner pins, where the fringes are fairly straight and evenly spaced.
+[Rathi et al.](https://www.quekett.org/wp-content/uploads/2021/01/Rathi-DIC-plastic-Sanderson-prisms.pdf#page=3) plotted the intensity of the red channel across their prism. I did something similar with the green channel of Fig. 1. I corrected for perspective using the center window in the tray and the 25.4 mm width of the strip for scale, then took the median intensity over the middle 12 mm of each row. The white ticks in the green channel view mark the minima in that profile.
+
+The four lower minima span about 11.65 mm, giving an average spacing of 3.88 mm over three intervals. Including the uppermost one gives 18.4 mm over four intervals, or 4.60 mm. You can see how much of a difference that one extra fringe makes by switching between the two estimates in Fig. 5.
+
+With a force *F* on each inner pin, the [bending moment between them](https://courses.washington.edu/mengr354/jenkins/notes/appendB.pdf#page=75) is *Fa*, where *a* = (138 − 60)/2 = 39 mm. For a strip of width *w* and thickness *t*, the second moment of area is *I* = *tw*³/12. At a distance *y* above the centerline the longitudinal stress is approximately
+
+<p class="dic-equation">σₓ = −Fa y / I</p>
+
+In this part of the strip the other in-plane stresses are small. Going from one dark fringe to the next in monochromatic light requires a change in longitudinal stress of one material fringe value *f*<sub>σ</sub> divided by *t*. Substituting the fringe spacing *p* for the change in *y* gives
+
+<p class="dic-equation">F = f<sub>σ</sub> w³ / (12 a p)</p>
+
+I used [7 MPa·mm per fringe at 546 nm](https://courses.washington.edu/mengr354/jenkins/notes/appendB.pdf#page=74), the value tabulated for PSM-1 polycarbonate. With the dimensions of my strip this works out to about 245 N·mm divided by the fringe spacing, or **63 N per pin** for the three closer intervals and **53 N per pin** for all four.
+
+I haven't calibrated the sheet I bought and the green channel of my phone camera covers quite a range of wavelengths. There's also some residual stress in the strip before I even put it in the holder. The two numbers give an idea of how sensitive the estimate is to the choice of fringes.
+
+For the full strip I used a plane stress finite element model with 0.2 mm square elements, assuming a Young's modulus of 2.3 GPa and a Poisson's ratio of 0.37. I scaled the stresses with the load and limited the color scale to ±5 MPa so the high stresses right under the pins wouldn't wash out the rest of the plot.
+
+The [stress-optic law](https://courses.washington.edu/me557/optics/photoelasticity.pdf#page=19) gives the optical path difference Γ from the two principal stresses. With the fringe value above, the stress-optic coefficient *C* = λ / *f*<sub>σ</sub> works out to 7.8 × 10⁻⁵ MPa⁻¹. For [crossed linear polarizers](https://courses.washington.edu/me354a/photoelas.pdf#page=8), with the incident intensity measured just after the first polarizer, I get
+
+<p class="dic-equation">Γ = Ct (σ₁ − σ₂)</p>
+
+<p class="dic-equation">I<sub>out</sub> / I<sub>in</sub> = sin²(2θ) sin²(πΓ / λ)</p>
+
+Here θ is the angle between the first polarizer and a principal stress direction. Between the inner pins the principal axes are nearly parallel and perpendicular to the length of the strip. With the polarizer along the strip, sin²(2θ) is practically zero here. Further out, the principal axes turn and you can still see the fringes.
+
+I approximated the colors with three bands centered at 620, 546 and 460 nm, keeping *C* constant. The green view compares the camera's green channel with a calculation at a single wavelength of 546 nm. Both calculations assume a single pass through the strip, as in the photograph.
+
+</details>
+
+In the [drawing of the strip at 11.2 N per pin](/media/sanderson-prism/four-point-bending.svg) I've marked the 15 mm circle I allowed for the beam. Across this part of the strip the longitudinal stress varies almost linearly from compression at the top to tension at the bottom. Close to the pins the stress distribution depends quite a bit on how the pins bear on the strip. I wouldn't use this model to estimate the contact pressure.
+
+Due to the [photoelastic effect](https://www.quekett.org/wp-content/uploads/2021/01/Rathi-DIC-plastic-Sanderson-prisms.pdf#page=2), the two polarizations see a slightly different refractive index. The difference varies across the strip, giving me much the same relative tilt between the two wavefronts as I'd get with the quartz wedges, even though the strip is of practically constant thickness.
 
 ## Two adjustments
 
 <figure class="dic-photo">
-  <a href="/media/sanderson-prism/loading-lever.webp"><img src="/media/sanderson-prism/loading-lever.webp" srcset="/media/sanderson-prism/loading-lever-small.webp 860w, /media/sanderson-prism/loading-lever.webp 1920w" sizes="min(92vw, 1104px)" width="1920" height="1280" alt="Printed lever, central saddle and the edge of the polycarbonate bar" loading="lazy" decoding="async"></a>
+  <a href="/media/sanderson-prism/loading-lever.webp"><img src="/media/sanderson-prism/loading-lever.webp" srcset="/media/sanderson-prism/loading-lever-small.webp 860w, /media/sanderson-prism/loading-lever.webp 1920w" sizes="min(92vw, clamp(47rem, 66vw, 56rem))" width="1920" height="1280" alt="Printed lever, central saddle and the edge of the polycarbonate bar" loading="lazy" decoding="async"></a>
   <figcaption>Fig. 6. The long thin section at the front of the tray acts as a spring. The screw on the left loads it.</figcaption>
 </figure>
 
 The first screw bends the printed lever which pushes on a small rocking saddle carrying the two inner pins. Increasing the load decreases the fringe spacing and increases the shear.
+
+<details class="dic-math">
+<summary>The flexure and the load on the saddle</summary>
+
+<figure class="dic-photo portrait">
+  <a href="/media/sanderson-prism/hinge.webp"><img src="/media/sanderson-prism/hinge.webp" width="751" height="716" alt="Flexure and anchor held against the stops by an M3 screw." loading="lazy" decoding="async"></a>
+  <figcaption>The thin purple section connecting the lever to its anchor acts as a hinge. The M3 screw holds the anchor down and the two stops take the pull from the hinge.</figcaption>
+</figure>
+
+<figure class="dic-photo">
+  <a href="/media/sanderson-prism/lever-stress.webp"><img src="/media/sanderson-prism/lever-stress.webp" width="1011" height="390" alt="Stress along the tapered lever, with the flexure on the left and the load screw on the right." loading="lazy" decoding="async"></a>
+  <figcaption>Calculated stress in the printed lever with 58.4 N on the saddle, or 29.2 N on each inner pin. The color scale shows the larger of the two principal stresses in absolute value, averaged over neighboring elements. The load screw is on the right in this view.</figcaption>
+</figure>
+
+I looked at two loads on the saddle, 22.4 and 58.4 N. The 63 N per pin estimated from Fig. 1 would come to 126 N on the saddle, well outside either case. I wouldn't use that estimate to decide how far to turn the screw.
+
+</details>
 
 <figure id="sanderson-prism" class="dic-video">
   <video controls playsinline muted preload="none" width="1920" height="1080" poster="/media/sanderson-prism/sanderson-prism.webp" aria-label="Adjusting the load on the Sanderson prism between crossed polarizers" aria-describedby="sanderson-prism-caption">
@@ -104,7 +209,7 @@ The first screw bends the printed lever which pushes on a small rocking saddle c
   <div class="video-links"><span>0:37 · Silent MP4</span> <a href="/media/sanderson-prism/sanderson-prism-720p.mp4" aria-label="Adjusting the load on the Sanderson prism between crossed polarizers, 720p">720p (5.7 MB)</a> <a href="/media/sanderson-prism/sanderson-prism.mp4" aria-label="Adjusting the load on the Sanderson prism between crossed polarizers, 1080p">1080p (14.6 MB)</a></div>
 </figure>
 
-You can get a rough idea of the splitting angle from the spacing of the dark fringes. For this I'd use monochromatic light and look through the bar once, between crossed polarizers. Counting colors in the white light photograph in Fig. 1 would be rather optimistic.
+For a better estimate of the splitting angle I'd repeat the test in Video 1 with monochromatic light. That way I could measure the distance between successive dark fringes at a known wavelength and [calculate the angle](#a-few-numbers) without having to know the load on the pins.
 
 For the bias adjustment I move the entire prism, pins, loading mechanism and all, back and forth across the optical axis with a second screw, much as you would move a conventional DIC slider. As long as the beam passes through the central portion of the bar, the fringes move across the beam without appreciably changing their spacing. I'd set the shear first, since bending the bar can also change the bias.
 
@@ -128,6 +233,14 @@ I used an Optem knockoff with an adjustable tube lens and a Mitutoyo M Plan Apo 
 
 The cell screws into the zoom body in place of the objective and the objective screws into the bottom of the cell. Both threads are M26 × 36 TPI, an odd combination of a 26 mm diameter and 36 threads per inch. A lock ring allows me to orient the bar at 45° to the polarizer without having to rely on where the thread happens to bottom out.
 
+<figure class="dic-photo">
+  <div class="dic-pair">
+    <a href="/media/sanderson-prism/cell.webp"><img src="/media/sanderson-prism/cell.webp" width="780" height="548" alt="The loaded tray passing through the gray cell above the objective." loading="lazy" decoding="async"></a>
+    <a href="/media/sanderson-prism/cell-section.webp"><img src="/media/sanderson-prism/cell-section.webp" width="731" height="704" alt="Section through the objective threads and the polycarbonate at the center of the tray." loading="lazy" decoding="async"></a>
+  </div>
+  <figcaption>Fig. 8a. The tray slides through the gray cell just above the objective. In the cutaway you can see the strip of polycarbonate (blue) between the two threaded openings and the wedge (green) under the tray.</figcaption>
+</figure>
+
 I printed the parts for the prism holder on an Elegoo Centauri Carbon 2 using [Siraya Tech Fibreheart PPA-CF Core](https://siraya.tech/pages/siraya-tech-fibreheart-ppa-cf-core-filament-user-manual). The carbon fibers are in the core of the filament, with an unfilled outer skin. I liked the idea of having as few loose carbon fibers as possible in the vicinity of the optics.
 
 I printed the prism holder with 100% infill at a nozzle temperature of 320 °C. If I remember correctly, I also tried annealing it afterwards at around 90 to 95 °C for a couple of hours.
@@ -149,8 +262,26 @@ I had a single ¼″ diameter, 2″ long gauge pin lying around, which I cut int
 
 The 4.5° wedge under the tray is part of the printed assembly and tilts the flat strip of polycarbonate to get the reflections from both faces out of the field of view.
 
+<details class="dic-math">
+<summary>Pin seats and bias adjustment in the CAD model</summary>
+
 <figure class="dic-photo">
-  <a href="/media/sanderson-prism/first-test.webp"><img src="/media/sanderson-prism/first-test.webp" srcset="/media/sanderson-prism/first-test-small.webp 860w, /media/sanderson-prism/first-test.webp 1920w" sizes="min(92vw, 1104px)" width="1920" height="1440" alt="Microscope objective facing the valve cross section propped against a roll of blue masking tape" loading="lazy" decoding="async"></a>
+  <div class="dic-pair dic-seats">
+    <a href="/media/sanderson-prism/outer-pin.webp"><img src="/media/sanderson-prism/outer-pin.webp" width="688" height="536" alt="Section through the fixed outer pin, backed by the rail." loading="lazy" decoding="async"></a>
+    <a href="/media/sanderson-prism/inner-pin.webp"><img src="/media/sanderson-prism/inner-pin.webp" width="868" height="536" alt="Section through a moving inner pin and the saddle, with clearance underneath." loading="lazy" decoding="async"></a>
+  </div>
+  <figcaption>The rail backs up each outer pin. The inner pins sit in the orange saddle, with enough room in the tray for them to move as I tighten the load screw. The small holes under the pins let me push them back out.</figcaption>
+</figure>
+
+<figure class="dic-photo">
+  <a href="/media/sanderson-prism/underside.webp"><img src="/media/sanderson-prism/underside.webp" width="806" height="471" alt="Underside of the tray, with the wedge, bias screw and pin removal holes." loading="lazy" decoding="async"></a>
+  <figcaption>The two countersunk screws hold the wedge to the bottom of the tray. The bias screw engages the nut in the tab on the underside of the wedge and moves the whole tray.</figcaption>
+</figure>
+
+</details>
+
+<figure class="dic-photo">
+  <a href="/media/sanderson-prism/first-test.webp"><img src="/media/sanderson-prism/first-test.webp" srcset="/media/sanderson-prism/first-test-small.webp 860w, /media/sanderson-prism/first-test.webp 1920w" sizes="min(92vw, clamp(47rem, 66vw, 56rem))" width="1920" height="1440" alt="Microscope objective facing the valve cross section propped against a roll of blue masking tape" loading="lazy" decoding="async"></a>
   <figcaption>Fig. 9. Early test with the microscope lying on its side. The valve cross section is propped up against a roll of masking tape in front of the objective.</figcaption>
 </figure>
 
@@ -175,12 +306,12 @@ For the initial alignment I'd leave the tray out, focus on a reasonably flat ref
 ## Some test images
 
 <figure class="dic-photo">
-  <a href="/media/sanderson-prism/fine-lines.webp"><img src="/media/sanderson-prism/fine-lines.webp" srcset="/media/sanderson-prism/fine-lines-small.webp 860w, /media/sanderson-prism/fine-lines.webp 2450w" sizes="min(92vw, 1104px)" width="2450" height="2119" alt="Fine lines and a diagonal feature crossing the field of view" loading="lazy" decoding="async"></a>
+  <a href="/media/sanderson-prism/fine-lines.webp"><img src="/media/sanderson-prism/fine-lines.webp" srcset="/media/sanderson-prism/fine-lines-small.webp 860w, /media/sanderson-prism/fine-lines.webp 2450w" sizes="min(92vw, clamp(47rem, 66vw, 56rem))" width="2450" height="2119" alt="Fine lines and a diagonal feature crossing the field of view" loading="lazy" decoding="async"></a>
   <figcaption>Fig. 11. Image from the Basler camera. Note the fine, almost vertical lines and the wider bands running across them.</figcaption>
 </figure>
 
 <figure class="dic-photo">
-  <a href="/media/sanderson-prism/boundary.webp"><img src="/media/sanderson-prism/boundary.webp" srcset="/media/sanderson-prism/boundary-small.webp 860w, /media/sanderson-prism/boundary.webp 2450w" sizes="min(92vw, 1104px)" width="2450" height="2119" alt="A second camera capture with a jagged boundary cutting across closely spaced lines" loading="lazy" decoding="async"></a>
+  <a href="/media/sanderson-prism/boundary.webp"><img src="/media/sanderson-prism/boundary.webp" srcset="/media/sanderson-prism/boundary-small.webp 860w, /media/sanderson-prism/boundary.webp 2450w" sizes="min(92vw, clamp(47rem, 66vw, 56rem))" width="2450" height="2119" alt="A second camera capture with a jagged boundary cutting across closely spaced lines" loading="lazy" decoding="async"></a>
   <figcaption>Fig. 12. Another field of view. Note the change in contrast along the irregular boundary.</figcaption>
 </figure>
 
@@ -255,52 +386,52 @@ My 10×/0.28 objective is marked for a 200 mm tube lens, so *f* is about 200 mm 
 <div class="dic-gallery">
 
 <figure class="dic-photo portrait">
-  <a href="/media/sanderson-prism/unloaded-strip.webp"><img src="/media/sanderson-prism/unloaded-strip.webp" srcset="/media/sanderson-prism/unloaded-strip-small.webp 645w, /media/sanderson-prism/unloaded-strip.webp 1440w" sizes="auto, (max-width: 620px) 92vw, (max-width: 920px) 46vw, min(31vw, 360px)" width="1440" height="1920" alt="Colors along the cut edge of the unloaded polycarbonate strip between crossed polarizers" loading="lazy" decoding="async"></a>
+  <a href="/media/sanderson-prism/unloaded-strip.webp"><img src="/media/sanderson-prism/unloaded-strip.webp" srcset="/media/sanderson-prism/unloaded-strip-small.webp 645w, /media/sanderson-prism/unloaded-strip.webp 1440w" sizes="auto, (max-width: 620px) 92vw, (max-width: 1254px) min(46vw, 26rem), 18rem" width="1440" height="1920" alt="Colors along the cut edge of the unloaded polycarbonate strip between crossed polarizers" loading="lazy" decoding="async"></a>
   <figcaption>A. The bare polycarbonate strip just after cutting. I used the screen of my ThinkPad X1 Carbon and a second polarizer as a simple polariscope, with the strip between the two. There was no load on the strip at this point, so the colors along the edge are due to residual stress from cutting it.</figcaption>
 </figure>
 
 <figure class="dic-photo portrait">
-  <a href="/media/sanderson-prism/illuminator.webp"><img src="/media/sanderson-prism/illuminator.webp" srcset="/media/sanderson-prism/illuminator-small.webp 645w, /media/sanderson-prism/illuminator.webp 1440w" sizes="auto, (max-width: 620px) 92vw, (max-width: 920px) 46vw, min(31vw, 360px)" width="1440" height="1920" alt="The tray and zoom body viewed from the illumination side." loading="lazy" decoding="async"></a>
+  <a href="/media/sanderson-prism/illuminator.webp"><img src="/media/sanderson-prism/illuminator.webp" srcset="/media/sanderson-prism/illuminator-small.webp 645w, /media/sanderson-prism/illuminator.webp 1440w" sizes="auto, (max-width: 620px) 92vw, (max-width: 1254px) min(46vw, 26rem), 18rem" width="1440" height="1920" alt="The tray and zoom body viewed from the illumination side." loading="lazy" decoding="async"></a>
   <figcaption>B. The tray and zoom body viewed from the illumination side.</figcaption>
 </figure>
 
 <figure class="dic-photo portrait">
-  <a href="/media/sanderson-prism/assembly.webp"><img src="/media/sanderson-prism/assembly.webp" srcset="/media/sanderson-prism/assembly-small.webp 645w, /media/sanderson-prism/assembly.webp 1440w" sizes="auto, (max-width: 620px) 92vw, (max-width: 920px) 46vw, min(31vw, 360px)" width="1440" height="1920" alt="The complete assembly from the camera to the objective." loading="lazy" decoding="async"></a>
+  <a href="/media/sanderson-prism/assembly.webp"><img src="/media/sanderson-prism/assembly.webp" srcset="/media/sanderson-prism/assembly-small.webp 645w, /media/sanderson-prism/assembly.webp 1440w" sizes="auto, (max-width: 620px) 92vw, (max-width: 1254px) min(46vw, 26rem), 18rem" width="1440" height="1920" alt="The complete assembly from the camera to the objective." loading="lazy" decoding="async"></a>
   <figcaption>C. The complete assembly from the camera to the objective.</figcaption>
 </figure>
 
 <figure class="dic-photo portrait">
-  <a href="/media/sanderson-prism/inner-pins.webp"><img src="/media/sanderson-prism/inner-pins.webp" srcset="/media/sanderson-prism/inner-pins-small.webp 645w, /media/sanderson-prism/inner-pins.webp 1440w" sizes="auto, (max-width: 620px) 92vw, (max-width: 920px) 46vw, min(31vw, 360px)" width="1440" height="1920" alt="Another view of the cell and the two inner pins." loading="lazy" decoding="async"></a>
+  <a href="/media/sanderson-prism/inner-pins.webp"><img src="/media/sanderson-prism/inner-pins.webp" srcset="/media/sanderson-prism/inner-pins-small.webp 645w, /media/sanderson-prism/inner-pins.webp 1440w" sizes="auto, (max-width: 620px) 92vw, (max-width: 1254px) min(46vw, 26rem), 18rem" width="1440" height="1920" alt="Another view of the cell and the two inner pins." loading="lazy" decoding="async"></a>
   <figcaption>D. Another view of the cell and the two inner pins.</figcaption>
 </figure>
 
 <figure class="dic-photo">
-  <a href="/media/sanderson-prism/valve.webp"><img src="/media/sanderson-prism/valve.webp" srcset="/media/sanderson-prism/valve-small.webp 860w, /media/sanderson-prism/valve.webp 1920w" sizes="auto, (max-width: 620px) 92vw, (max-width: 920px) 46vw, min(31vw, 360px)" width="1920" height="1440" alt="Close-up of the objective and metal sample during one of the first tests." loading="lazy" decoding="async"></a>
+  <a href="/media/sanderson-prism/valve.webp"><img src="/media/sanderson-prism/valve.webp" srcset="/media/sanderson-prism/valve-small.webp 860w, /media/sanderson-prism/valve.webp 1920w" sizes="auto, (max-width: 620px) 92vw, (max-width: 1254px) min(46vw, 26rem), 18rem" width="1920" height="1440" alt="Close-up of the objective and metal sample during one of the first tests." loading="lazy" decoding="async"></a>
   <figcaption>E. Close-up of the objective and metal sample during one of the first tests.</figcaption>
 </figure>
 
 <figure class="dic-photo">
-  <a href="/media/sanderson-prism/illumination.webp"><img src="/media/sanderson-prism/illumination.webp" srcset="/media/sanderson-prism/illumination-small.webp 860w, /media/sanderson-prism/illumination.webp 1920w" sizes="auto, (max-width: 620px) 92vw, (max-width: 920px) 46vw, min(31vw, 360px)" width="1920" height="1440" alt="Illuminated area on the surface of the sample." loading="lazy" decoding="async"></a>
+  <a href="/media/sanderson-prism/illumination.webp"><img src="/media/sanderson-prism/illumination.webp" srcset="/media/sanderson-prism/illumination-small.webp 860w, /media/sanderson-prism/illumination.webp 1920w" sizes="auto, (max-width: 620px) 92vw, (max-width: 1254px) min(46vw, 26rem), 18rem" width="1920" height="1440" alt="Illuminated area on the surface of the sample." loading="lazy" decoding="async"></a>
   <figcaption>F. Illuminated area on the surface of the sample.</figcaption>
 </figure>
 
 <figure class="dic-photo">
-  <a href="/media/sanderson-prism/live-image.webp"><img src="/media/sanderson-prism/live-image.webp" srcset="/media/sanderson-prism/live-image-small.webp 860w, /media/sanderson-prism/live-image.webp 1920w" sizes="auto, (max-width: 620px) 92vw, (max-width: 920px) 46vw, min(31vw, 360px)" width="1920" height="1114" alt="A photograph of the live camera view during a test." loading="lazy" decoding="async"></a>
+  <a href="/media/sanderson-prism/live-image.webp"><img src="/media/sanderson-prism/live-image.webp" srcset="/media/sanderson-prism/live-image-small.webp 860w, /media/sanderson-prism/live-image.webp 1920w" sizes="auto, (max-width: 620px) 92vw, (max-width: 1254px) min(46vw, 26rem), 18rem" width="1920" height="1114" alt="A photograph of the live camera view during a test." loading="lazy" decoding="async"></a>
   <figcaption>G. A photograph of the live camera view during a test.</figcaption>
 </figure>
 
 <figure class="dic-photo">
-  <a href="/media/sanderson-prism/live-lines.webp"><img src="/media/sanderson-prism/live-lines.webp" srcset="/media/sanderson-prism/live-lines-small.webp 860w, /media/sanderson-prism/live-lines.webp 1920w" sizes="auto, (max-width: 620px) 92vw, (max-width: 920px) 46vw, min(31vw, 360px)" width="1920" height="1168" alt="A second live view showing the fine parallel lines." loading="lazy" decoding="async"></a>
+  <a href="/media/sanderson-prism/live-lines.webp"><img src="/media/sanderson-prism/live-lines.webp" srcset="/media/sanderson-prism/live-lines-small.webp 860w, /media/sanderson-prism/live-lines.webp 1920w" sizes="auto, (max-width: 620px) 92vw, (max-width: 1254px) min(46vw, 26rem), 18rem" width="1920" height="1168" alt="A second live view showing the fine parallel lines." loading="lazy" decoding="async"></a>
   <figcaption>H. A second live view showing the fine parallel lines.</figcaption>
 </figure>
 
 <figure class="dic-photo">
-  <a href="/media/sanderson-prism/overview.webp"><img src="/media/sanderson-prism/overview.webp" srcset="/media/sanderson-prism/overview-small.webp 860w, /media/sanderson-prism/overview.webp 1920w" sizes="auto, (max-width: 620px) 92vw, (max-width: 920px) 46vw, min(31vw, 360px)" width="1920" height="1440" alt="Breadboard, camera and laptop as seen from above." loading="lazy" decoding="async"></a>
+  <a href="/media/sanderson-prism/overview.webp"><img src="/media/sanderson-prism/overview.webp" srcset="/media/sanderson-prism/overview-small.webp 860w, /media/sanderson-prism/overview.webp 1920w" sizes="auto, (max-width: 620px) 92vw, (max-width: 1254px) min(46vw, 26rem), 18rem" width="1920" height="1440" alt="Breadboard, camera and laptop as seen from above." loading="lazy" decoding="async"></a>
   <figcaption>I. Breadboard, camera and laptop as seen from above.</figcaption>
 </figure>
 
 <figure class="dic-photo">
-  <a href="/media/sanderson-prism/striped-sample.webp"><img src="/media/sanderson-prism/striped-sample.webp" srcset="/media/sanderson-prism/striped-sample-small.webp 860w, /media/sanderson-prism/striped-sample.webp 2450w" sizes="auto, (max-width: 620px) 92vw, (max-width: 920px) 46vw, min(31vw, 360px)" width="2450" height="2119" alt="Another camera capture, shown uncropped." loading="lazy" decoding="async"></a>
+  <a href="/media/sanderson-prism/striped-sample.webp"><img src="/media/sanderson-prism/striped-sample.webp" srcset="/media/sanderson-prism/striped-sample-small.webp 860w, /media/sanderson-prism/striped-sample.webp 2450w" sizes="auto, (max-width: 620px) 92vw, (max-width: 1254px) min(46vw, 26rem), 18rem" width="2450" height="2119" alt="Another camera capture, shown uncropped." loading="lazy" decoding="async"></a>
   <figcaption>J. Another camera capture, shown uncropped.</figcaption>
 </figure>
 

@@ -115,15 +115,10 @@ a.wordmark:hover{text-decoration:none; opacity:.7}
 .prose pre code{background:none; padding:0; font-size:12.5px}
 .prose hr{border-top:1px solid var(--line-strong); margin:2.4em 0}
 
-/* Keep the reading column centered and give photos and video the full page width. */
+/* Use one centered column for the text, figures, tables and video. */
 .project-article{
-  --reading-width:clamp(47rem,66vw,56rem);
-  max-width:none; padding-top:clamp(28px,4vw,48px);
+  max-width:clamp(47rem,66vw,56rem); margin-inline:auto; padding-top:clamp(28px,4vw,48px);
   font-size:clamp(1.0625rem,1.5vw,1.25rem); overflow-wrap:anywhere;
-}
-.project-article > :not(figure,.dic-article),
-.project-article .dic-article > :not(figure,.dic-gallery){
-  max-width:var(--reading-width); margin-inline:auto;
 }
 .project-article :is(h1,h2,h3){text-wrap:balance}
 .project-article figure{margin-inline:auto}
@@ -154,6 +149,57 @@ a.wordmark:hover{text-decoration:none; opacity:.7}
 .dic-gallery{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr)); gap:1.6rem 1rem}
 .dic-gallery .dic-photo{margin:0; max-width:none}
 .dic-gallery .dic-photo img{aspect-ratio:4/3; object-fit:contain; background:var(--panel2)}
+
+/* Sanderson prism cutaways and load-dependent fringe comparison */
+.dic-pair{display:grid; grid-template-columns:1fr 1fr; align-items:center; background:white; border:1px solid var(--line); padding:.5rem; gap:.5rem}
+.dic-pair.dic-rays{grid-template-columns:677fr 458fr}
+.dic-pair.dic-seats{grid-template-columns:688fr 868fr}
+.dic-article .dic-pair img{border:0; margin:0}
+#figure-5{scroll-margin-top:6rem}
+#figure-5 [hidden]{display:none}
+.strip-sim{padding:clamp(.65rem,2vw,1.35rem); background:var(--panel); border:1px solid var(--line); color:var(--text); font-size:.94rem; line-height:1.45; font-variant-numeric:tabular-nums}
+.strip-load,.strip-options,.strip-settings,#strip-legend{display:flex; align-items:center; justify-content:space-between; gap:.5rem}
+.strip-load{font-size:1.1rem; font-weight:600; gap:1rem}
+.strip-load input{min-width:0; flex:1; cursor:pointer; height:2rem; margin:0}
+.strip-load output{min-width:4em; text-align:right; color:var(--acc)}
+.strip-sim input{accent-color:var(--acc)}
+#strip-estimate,#strip-context{font-size:.91rem; color:#494843}
+.strip-options{margin:1rem 0; flex-wrap:wrap}
+.strip-sim :is(button,select){border:1px solid var(--line); border-radius:0; font:inherit; font-size:.92rem; color:inherit; background:transparent; min-height:2.55rem; padding:.35rem .5rem; cursor:pointer}
+.strip-options button{flex:1 1 auto}
+.strip-options span::before{content:"· "}
+.strip-options button:hover,.strip-settings select:hover{border-color:var(--text)}
+.strip-options button[aria-pressed=true]{color:white; background:var(--text); border-color:var(--text)}
+.strip-windows{display:grid; grid-template-columns:1fr 1fr; gap:clamp(.5rem,2vw,1rem); margin:auto; max-width:42rem}
+.strip-windows > div{min-width:0; text-align:center; font-weight:600}
+.strip-crop{position:relative}
+.strip-crop > span{display:none; position:absolute; left:0; right:0; justify-content:space-between; transform:translateY(-50%)}
+.strip-crop.show-ticks > span{display:flex}
+.strip-crop > span::before,.strip-crop > span::after{content:""; width:7%; height:2px; background:white; box-shadow:0 0 0 1px black}
+.strip-windows canvas,.prose .strip-crop img{display:block; width:100%; height:auto; border:0; margin:.35rem 0 0}
+.strip-settings{flex-wrap:wrap; margin:.9rem 0 .4rem; border-block:1px solid var(--line); padding:.45rem 0}
+.strip-settings label{cursor:pointer; display:flex; align-items:center; gap:.5em; min-height:2.5rem}
+.strip-settings input{width:1.2rem; height:1.2rem; margin:0}
+.strip-map{position:relative}
+.strip-map svg{display:block; width:100%; position:relative}
+.strip-map canvas{position:absolute; top:calc(40/207 * 100%); width:100%; height:auto}
+#strip-legend{max-width:22rem; margin:.5em auto 0; font-size:.8rem; position:relative; padding-top:.7rem}
+#strip-legend::before{content:""; position:absolute; inset:0 0 auto; height:.5rem; background:linear-gradient(to right,#13488a,#fafafa,#960927)}
+#strip-values{font-weight:600; margin:.65rem 0 .2rem}
+@media(max-width:640px){
+  .dic-photo .dic-pair{grid-template-columns:1fr}
+  .strip-load{display:grid; grid-template-columns:1fr auto; gap:.2rem}
+  .strip-load input{grid-row:2; grid-column:1/-1; width:100%}
+  .strip-options{display:grid; grid-template-columns:repeat(3,1fr); gap:.25rem}
+  .strip-options button{padding:.35rem .15rem; font-size:.82rem}
+  .strip-options span{display:block}
+  .strip-options span::before{content:none}
+  .strip-windows{font-size:clamp(.78rem,3.3vw,.93rem)}
+  .strip-windows > div{display:flex; flex-direction:column; justify-content:end}
+  .strip-settings label{justify-content:space-between}
+  .strip-settings label:last-child{flex-grow:1}
+}
+
 .prose blockquote{margin:0 0 1.15em; padding:2px 0 2px 18px; border-left:2px solid var(--line-strong); color:var(--muted)}
 .meta-line{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:0 0 30px}
 .meta-line .tag{margin:0 10px 0 0}
