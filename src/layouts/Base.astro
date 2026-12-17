@@ -4,9 +4,10 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../config';
-const { title, description = SITE.bio, noindex = false } = Astro.props;
+const { title, description = SITE.bio, noindex = false, sharing } = Astro.props;
 const pageTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} · R&D Notebook`;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const shareUrl = sharing && new URL(sharing.image.src, SITE.url).href;
 ---
 <!DOCTYPE html>
 <html lang="en">{/* set data-theme="argon" etc. here to switch palettes (see tokens.css) */}
@@ -23,6 +24,17 @@ const canonical = new URL(Astro.url.pathname, SITE.url).href;
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
   <meta property="og:url" content={canonical} />
+  {sharing && (
+    <>
+      <meta property="og:image" content={shareUrl} />
+      <meta property="og:image:width" content={sharing.image.width} />
+      <meta property="og:image:height" content={sharing.image.height} />
+      <meta property="og:image:alt" content={sharing.alt} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:image" content={shareUrl} />
+      <meta name="twitter:image:alt" content={sharing.alt} />
+    </>
+  )}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   {/* Swiss/concrete identity: system neo-grotesque (Helvetica/Arial) for text;

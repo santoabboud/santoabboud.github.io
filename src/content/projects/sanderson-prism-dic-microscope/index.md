@@ -5,6 +5,9 @@ category: microscopy
 date: 2026-12-17
 cover: ./cover.webp
 coverAlt: "The Sanderson prism microscope on its breadboard next to a laptop showing the camera image"
+sharing:
+  image: ./fringes-share.jpg
+  alt: "Colored fringes in the polycarbonate Sanderson prism between crossed polarizers"
 ---
 
 <div class="dic-article">

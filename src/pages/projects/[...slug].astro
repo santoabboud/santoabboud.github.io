@@ -11,7 +11,7 @@ const { p } = Astro.props;
 const { Content } = await render(p);
 const d = p.data.date.toISOString().slice(0, 10);
 ---
-<Base title={p.data.title} description={p.data.description}>
+<Base title={p.data.title} description={p.data.description} sharing={p.data.sharing}>
   <article class="prose project-article">
     <h1>{p.data.title}</h1>
     <p class="meta-line">

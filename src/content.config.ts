@@ -17,6 +17,10 @@ const projects = defineCollection({
       date: z.coerce.date(),
       cover: image().optional(),
       coverAlt: z.string().optional(),
+      sharing: z.object({
+        image: image(),
+        alt: z.string().min(1),
+      }).optional(),
       draft: z.boolean().default(false),
     }),
 });
