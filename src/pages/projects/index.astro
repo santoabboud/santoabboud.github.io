@@ -14,7 +14,7 @@ const usedCats = [...new Set(projects.map((p) => p.data.category))];
     <p class="bio">
       {usedCats.map((c, i) => (
         <>
-          <a href={`/projects/category/${c}/`}>{CATEGORIES[c]}</a>{i < usedCats.length - 1 ? ' · ' : ''}
+          <a href={c === 'high-voltage' ? '/high-voltage/' : `/projects/category/${c}/`}>{CATEGORIES[c]}</a>{i < usedCats.length - 1 ? ' · ' : ''}
         </>
       ))}
     </p>

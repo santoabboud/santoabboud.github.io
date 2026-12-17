@@ -1,0 +1,54 @@
+---
+import type { VoltageSeries } from '../config';
+interface Props { series: VoltageSeries }
+const { series } = Astro.props;
+---
+<div class="drawing" aria-hidden="true">
+  <svg viewBox="0 0 480 234" fill="none" stroke="var(--text)" stroke-width="1.7" stroke-linejoin="round">
+    {series === 'fuse-tests-lod' ? (
+      <g transform="translate(240 117) rotate(-17)">
+        <path d="M-199 0H199" stroke="var(--concrete)" stroke-width="1" stroke-dasharray="12 5 2 5"/>
+        <path d="M-106 -30H106V30H-106Z" fill="var(--panel)"/>
+        <path d="M-106 -25H106M-106 25H106" stroke="var(--concrete)" stroke-width="1"/>
+        <path d="M-106 0H-84l12 -8 24 16 24 -16 24 16 24 -16 24 16 24 -16 12 8H106"
+          stroke="var(--acc)" stroke-width="3" />
+        {[1, -1].map((side) => (
+          <g transform={`scale(${side} 1)`}>
+            <rect x="99" y="-35" width="62" height="70" rx="4" fill="var(--bg)" />
+            <path d="M100 14H160V31Q160 34 157 34H103Q100 34 100 31Z" fill="var(--line)" stroke="none"/>
+            <path d="M104 -35V35M156 -35V35M109 -35V35" stroke-width="1"/>
+            <path d="M110 -18H155" stroke="var(--panel)" stroke-width="9"/>
+            <path d="M110 22H155M110 26H155M110 30H155" stroke-width=".8"/>
+          </g>
+        ))}
+      </g>
+    ) : (
+      <g>
+        <path d="M143 83l128 -37 66 27 -128 37Z" fill="var(--panel)"/>
+        <path d="M143 83l66 27v96l-66 -27Z" fill="var(--panel2)"/>
+        <path d="M209 110l128 -37v96l-128 37Z" fill="var(--bg)"/>
+        <path d="M143 90l66 27 128 -37" stroke-width="1"/>
+        <g transform="matrix(1 -.289 0 1 273 140)" stroke="var(--acc)" stroke-width="3">
+          <path d="M-34 0H-6M6 0H34M-6 -20V20M6 -20V20"/>
+        </g>
+        {[[199, 90], [281, 66]].map(([x, y]) => (
+          <g transform={`translate(${x} ${y})`} fill="var(--bg)">
+            <path d="M-16 -5v5a16 5 0 0 0 32 0v-5" fill="var(--line)"/>
+            <ellipse cy="-5" rx="16" ry="5"/>
+            <path d="M-8 -35v29a8 3 0 0 0 16 0v-29"/>
+            {[-30, -26, -22, -18, -14].map((dy) => (
+              <path d={`M-8 ${dy}q8 5 16 -1`} stroke-width="1"/>
+            ))}
+            <ellipse cy="-35" rx="8" ry="3" fill="var(--panel)"/>
+          </g>
+        ))}
+      </g>
+    )}
+  </svg>
+</div>
+<style>
+  .drawing{width:100%; height:100%; background-color:var(--panel);
+    background-image:radial-gradient(var(--line) .7px, transparent .9px);
+    background-size:16px 16px; background-position:center; display:grid; place-items:center}
+  .drawing svg{width:100%; height:auto; display:block}
+</style>

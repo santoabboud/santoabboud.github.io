@@ -23,7 +23,15 @@ export const CATEGORIES: Record<string, string> = {
   'night-vision': 'Night Vision',
   'cameras': 'Cameras',
   'batteries': 'Batteries',
+  'high-voltage': 'High Voltage',
   'art': 'Art',
   'simulation-software': 'Simulation & Software',
 };
 export const CATEGORY_SLUGS = Object.keys(CATEGORIES) as [string, ...string[]];
+
+export const HV_SERIES = {
+  'fuse-tests-lod': 'Fuse tests with LOD.org',
+  'tesla-coil-capacitor-tests': 'Tesla coil capacitor tests',
+} as const;
+export type VoltageSeries = keyof typeof HV_SERIES;
+export const HV_SLUGS = Object.keys(HV_SERIES) as [VoltageSeries, ...VoltageSeries[]];
