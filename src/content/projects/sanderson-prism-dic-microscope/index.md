@@ -19,6 +19,9 @@ In 2005, [S. R. Sanderson](https://doi.org/10.1063/1.2132271) showed that a tran
 
 Since the light in my setup passes through the prism twice, I could get away with just one. I cut a 6″ × 1″ strip off a sheet of ¼″ polycarbonate and bent it between four pins in a 3D printed holder. The strip cost less than a dollar and I didn't have to grind or polish either face. Turning a screw changes the bend in the strip and with it the splitting angle. This allowed me to use the same prism with my 5×, 10× and 20× objectives.
 
+I've put the STEP and STL files for the prism holder on **Printables**.<br>
+<https://www.printables.com/model/1963291-sanderson-prism-dic-microscope>
+
 <figure class="dic-photo">
   <a href="/media/sanderson-prism/fringes.webp"><img src="/media/sanderson-prism/fringes.webp" srcset="/media/sanderson-prism/fringes-small.webp 860w, /media/sanderson-prism/fringes.webp 1920w" sizes="min(92vw, clamp(47rem, 66vw, 56rem))" width="1920" height="1086" alt="Loaded polycarbonate bar with straight colored fringes in the central window and curved fringes near the supports" fetchpriority="high"></a>
   <figcaption>Fig. 1. The Sanderson prism between crossed polarizers. The microscope looks through the center of the strip, where the fringes are fairly straight.</figcaption>
@@ -231,21 +234,15 @@ I used an Optem knockoff with an adjustable tube lens and a Mitutoyo M Plan Apo 
   <figcaption>Fig. 8. The objective end of the assembly.</figcaption>
 </figure>
 
-The cell screws into the zoom body in place of the objective and the objective screws into the bottom of the cell. Both threads are M26 × 36 TPI, an odd combination of a 26 mm diameter and 36 threads per inch. A lock ring allows me to orient the bar at 45° to the polarizer without having to rely on where the thread happens to bottom out.
-
-<figure class="dic-photo">
-  <div class="dic-pair">
-    <a href="/media/sanderson-prism/cell.webp"><img src="/media/sanderson-prism/cell.webp" width="780" height="548" alt="The loaded tray passing through the gray cell above the objective." loading="lazy" decoding="async"></a>
-    <a href="/media/sanderson-prism/cell-section.webp"><img src="/media/sanderson-prism/cell-section.webp" width="731" height="704" alt="Section through the objective threads and the polycarbonate at the center of the tray." loading="lazy" decoding="async"></a>
-  </div>
-  <figcaption>Fig. 8a. The tray slides through the gray cell just above the objective. In the cutaway you can see the strip of polycarbonate (blue) between the two threaded openings and the wedge (green) under the tray.</figcaption>
-</figure>
+The cell screws in between the tube lens and the infinity-corrected objective. Both ends are threaded M26 × 36 TPI (0.706 mm pitch), the same thread Mitutoyo uses on its long working distance Plan Apo objectives. I use a lock ring to set the bar at 45° to the polarizer independently of where the thread bottoms out.
 
 I printed the parts for the prism holder on an Elegoo Centauri Carbon 2 using [Siraya Tech Fibreheart PPA-CF Core](https://siraya.tech/pages/siraya-tech-fibreheart-ppa-cf-core-filament-user-manual). The carbon fibers are in the core of the filament, with an unfilled outer skin. I liked the idea of having as few loose carbon fibers as possible in the vicinity of the optics.
 
 I printed the prism holder with 100% infill at a nozzle temperature of 320 °C. If I remember correctly, I also tried annealing it afterwards at around 90 to 95 °C for a couple of hours.
 
-For anyone wanting to make one, I've put the [files for the prism holder](https://www.printables.com/model/1963291-sanderson-prism-dic-microscope) on Printables. The dimensions below are the nominal ones from the CAD model.
+I'd print `coupon_male` and `coupon_female` from [Printables](https://www.printables.com/model/1963291-sanderson-prism-dic-microscope) first to check the fit on the zoom body and the objective before printing the entire cell in PPA-CF.
+
+The dimensions below are the nominal ones from the CAD model.
 
 | Part | Dimensions |
 | --- | --- |
