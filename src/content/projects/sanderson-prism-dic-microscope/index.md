@@ -74,6 +74,8 @@ By adjusting the load on their polycarbonate bar, Rathi et al. set the splitting
 
 If you've ever looked at a piece of injection molded plastic in front of an LCD through a pair of polarized sunglasses, you've probably seen the colored patterns due to stresses frozen into the plastic. For this application I'd much prefer as little of that as possible to start with, as I'd like to introduce the stress myself and have some control over it.
 
+Some of the residual stress introduced by cutting the polycarbonate, as seen in picture A towards the end of this article, could be relieved by annealing the strip. This would require a temperature-controlled oven capable of maintaining a temperature of around 120 °C, which is already beyond the capabilities of many consumer 3D printer heated beds. Even at temperatures somewhat below the glass transition temperature of polycarbonate, I'd be concerned about leaving an imprint on either of the optical surfaces.
+
 <figure class="dic-photo">
   <a href="/media/sanderson-prism/bar-and-pins.webp"><img src="/media/sanderson-prism/bar-and-pins.webp" srcset="/media/sanderson-prism/bar-and-pins-small.webp 860w, /media/sanderson-prism/bar-and-pins.webp 1920w" sizes="min(92vw, clamp(47rem, 66vw, 56rem))" width="1920" height="1148" alt="Four gauge pins and a polycarbonate bar in the printed tray" loading="lazy" decoding="async"></a>
   <figcaption>Fig. 4. Trial fit of the bar and pins. The pins are still full length here.</figcaption>
@@ -188,6 +190,8 @@ Due to the [photoelastic effect](https://www.quekett.org/wp-content/uploads/2021
 </figure>
 
 The first screw bends the printed lever which pushes on a small rocking saddle carrying the two inner pins. Increasing the load decreases the fringe spacing and increases the shear.
+
+I would've preferred to use a steel compression spring to apply the load to the saddle, but didn't have a suitable one lying around at the time, so I made do with a printed compliant lever. One disadvantage of this approach is that the plastic is susceptible to stress relaxation, so the shear may gradually decrease even with the adjustment screw left in the same position.
 
 <details class="dic-math">
 <summary>The flexure and the load on the saddle</summary>
