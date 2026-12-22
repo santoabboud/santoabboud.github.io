@@ -158,16 +158,16 @@ a.wordmark:hover{text-decoration:none; opacity:.7}
 #figure-5{scroll-margin-top:6rem}
 #figure-5 [hidden]{display:none}
 .strip-sim{padding:clamp(.65rem,2vw,1.35rem); background:var(--panel); border:1px solid var(--line); color:var(--text); font-size:.94rem; line-height:1.45; font-variant-numeric:tabular-nums}
-.strip-load,.strip-options,.strip-settings,#strip-legend{display:flex; align-items:center; justify-content:space-between; gap:.5rem}
+.strip-load,.strip-settings,#strip-legend{display:flex; align-items:center; justify-content:space-between; gap:.5rem}
 .strip-load{font-size:1.1rem; font-weight:600; gap:1rem}
 .strip-load input{min-width:0; flex:1; cursor:pointer; height:2rem; margin:0}
 .strip-load output{min-width:4em; text-align:right; color:var(--acc)}
 .strip-sim input{accent-color:var(--acc)}
 #strip-estimate,#strip-context{font-size:.91rem; color:#494843}
-.strip-options{margin:1rem 0; flex-wrap:wrap}
+.strip-options{display:grid; grid-template-columns:repeat(4,1fr); gap:.5rem; margin:.9rem 0 .65rem}
 .strip-sim :is(button,select){border:1px solid var(--line); border-radius:0; font:inherit; font-size:.92rem; color:inherit; background:transparent; min-height:2.55rem; padding:.35rem .5rem; cursor:pointer}
-.strip-options button{flex:1 1 auto}
-.strip-options span::before{content:"· "}
+.strip-options button{font-weight:600; padding:.45rem .25rem}
+.strip-options span{display:block; font-size:.88rem; font-weight:400}
 .strip-options button:hover,.strip-settings select:hover{border-color:var(--text)}
 .strip-options button[aria-pressed=true]{color:white; background:var(--text); border-color:var(--text)}
 .strip-windows{display:grid; grid-template-columns:1fr 1fr; gap:clamp(.5rem,2vw,1rem); margin:auto; max-width:42rem}
@@ -177,10 +177,10 @@ a.wordmark:hover{text-decoration:none; opacity:.7}
 .strip-crop.show-ticks > span{display:flex}
 .strip-crop > span::before,.strip-crop > span::after{content:""; width:7%; height:2px; background:white; box-shadow:0 0 0 1px black}
 .strip-windows canvas,.prose .strip-crop img{display:block; width:100%; height:auto; border:0; margin:.35rem 0 0}
-.strip-settings{flex-wrap:wrap; margin:.9rem 0 .4rem; border-block:1px solid var(--line); padding:.45rem 0}
+.strip-settings{flex-wrap:wrap; margin:0 0 .8rem; border-block:1px solid var(--line); padding:.45rem 0}
 .strip-settings label{cursor:pointer; display:flex; align-items:center; gap:.5em; min-height:2.5rem}
 .strip-settings input{width:1.2rem; height:1.2rem; margin:0}
-.strip-map{position:relative}
+.strip-map{position:relative; margin-top:.75rem}
 .strip-map svg{display:block; width:100%; position:relative}
 .strip-map canvas{position:absolute; top:calc(40/207 * 100%); width:100%; height:auto}
 #strip-legend{max-width:22rem; margin:.5em auto 0; font-size:.8rem; position:relative; padding-top:.7rem}
@@ -190,14 +190,12 @@ a.wordmark:hover{text-decoration:none; opacity:.7}
   .dic-photo .dic-pair{grid-template-columns:1fr}
   .strip-load{display:grid; grid-template-columns:1fr auto; gap:.2rem}
   .strip-load input{grid-row:2; grid-column:1/-1; width:100%}
-  .strip-options{display:grid; grid-template-columns:repeat(3,1fr); gap:.25rem}
-  .strip-options button{padding:.35rem .15rem; font-size:.82rem}
-  .strip-options span{display:block}
-  .strip-options span::before{content:none}
+  .strip-options{grid-template-columns:repeat(2,1fr); gap:.35rem}
+  .strip-options button{padding:.35rem .15rem}
   .strip-windows{font-size:clamp(.78rem,3.3vw,.93rem)}
   .strip-windows > div{display:flex; flex-direction:column; justify-content:end}
-  .strip-settings label{justify-content:space-between}
-  .strip-settings label:last-child{flex-grow:1}
+  .strip-settings{gap:0 .65rem}
+  .strip-settings label:last-child{flex-basis:100%; justify-content:space-between}
 }
 
 .prose blockquote{margin:0 0 1.15em; padding:2px 0 2px 18px; border-left:2px solid var(--line-strong); color:var(--muted)}

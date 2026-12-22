@@ -94,20 +94,28 @@ The pins bend the strip edgewise, with the light passing through the ¼″ thick
 </figure>
 </details>
 
-Looking at Fig. 1, I was curious how hard I'd have to press on each of the two inner pins to get the fringes that close together. If you look at just the green channel of the photograph, you'll notice that the first two dark bands at the top are about twice as far apart as the last two at the bottom.
+I was curious how much force I was putting on the two inner pins in Fig. 1. I figured I could work it out from the spacing of the fringes, except that in the green channel of the picture the first two dark bands are 6.75 mm apart and the last two only 3.35 mm.
+
+The strip was already birefringent before I put it in the holder (see picture A below). Allowing for that in the calculation, I get an estimate of **about 75 N per inner pin**. I didn't measure the force, and I don't know how evenly distributed the residual stress was in this particular piece of polycarbonate.
 
 <figure id="figure-5">
   <div class="dic-photo" id="strip-static">
     <a href="/media/sanderson-prism/four-point-bending.svg"><img src="/media/sanderson-prism/four-point-bending.svg" width="1000" height="550" alt="Calculated bending stress at 11.2 N per pin, with the upper edge in compression and the lower edge in tension." loading="lazy"></a>
-    <small>The drawing shows 11.2 N per pin for reference. I estimated about 63 N per pin from the fringe spacing in Fig. 1. The interactive comparison requires JavaScript and the stress field.</small>
+    <small>The drawing shows the 11.2 N design load. The interactive comparison requires JavaScript and the stress field.</small>
   </div>
   <div class="strip-sim" hidden>
     <div class="strip-load"><label for="strip-force">Load per inner pin</label><input id="strip-force" type="range" min="0" max="80" step="0.1" value="11.2" aria-describedby="strip-estimate"><output for="strip-force" id="strip-newtons">11.2 N</output></div>
-    <div id="strip-estimate">I used 11.2 N per pin in the lever model. Since I didn't measure the load in Fig. 1, the 63 N per pin is an estimate from the fringe spacing.</div>
+    <div id="strip-estimate">The estimate of 75 N per pin from Fig. 1 is well above the 29.2 N per pin I modeled for the lever.</div>
     <div class="strip-options" role="group" aria-label="Load examples">
       <button type="button" data-load="11.2">11.2 N <span>Lever model</span></button>
       <button type="button" data-load="53.3">53.3 N <span>Four gaps</span></button>
-      <button type="button" data-load="63">63 N <span>Three gaps</span></button>
+      <button type="button" data-load="63.1">63.1 N <span>Three gaps</span></button>
+      <button type="button" data-load="75" data-residual>≈75 N <span>Fig. 1 estimate</span></button>
+    </div>
+    <div class="strip-settings">
+      <label><input type="checkbox" id="strip-residual"> Residual birefringence</label>
+      <label><input type="checkbox" id="strip-green"> Green channel / 546 nm</label>
+      <label for="strip-view">Full strip <select id="strip-view"><option value="crossed" selected>Fringes at 45°</option><option value="parallel">Fringes at 0°</option><option value="stress">Bending stress</option></select></label>
     </div>
     <div class="strip-windows">
       <div><span id="strip-photo-label">Fig. 1 · Center window</span>
@@ -117,10 +125,6 @@ Looking at Fig. 1, I was curious how hard I'd have to press on each of the two i
         </div>
       </div>
       <div><span id="strip-model-label">Simulation · 45°</span><canvas id="strip-model" width="320" height="254" role="img" aria-labelledby="strip-model-label" aria-describedby="strip-values"></canvas></div>
-    </div>
-    <div class="strip-settings">
-      <label><input type="checkbox" id="strip-green"> Green channel / 546 nm</label>
-      <label for="strip-view">Full strip <select id="strip-view"><option value="crossed" selected>Fringes at 45°</option><option value="parallel">Fringes at 0°</option><option value="stress">Bending stress</option></select></label>
     </div>
     <div class="strip-map">
       <canvas id="strip-field" width="762" height="127" role="img" aria-label="With the polarizer at 45 degrees, the bands curve towards the outer pins."></canvas>
@@ -141,40 +145,76 @@ Looking at Fig. 1, I was curious how hard I'd have to press on each of the two i
     <div id="strip-values" aria-live="polite" aria-atomic="true"></div>
     <div id="strip-context"></div>
   </div>
-  <figcaption>Fig. 5. I vibecoded a little simulator to show how the stress-induced fringes change with the load on the pins. The dashed box marks the 32 mm wide opening in the tray. Try switching from 45° to 0° with the polarizers crossed and watch what happens between the inner pins.</figcaption>
+  <figcaption>Fig. 5. I vibecoded a little simulator to show how the stress-induced fringes change with the load on the pins. The dashed box marks the 32 mm wide opening in the tray. Select the Fig. 1 estimate and switch the residual birefringence on and off to see what happens to the spacing of the fringes.</figcaption>
 </figure>
-<script defer src="/media/sanderson-prism/fringes.js"></script>
+<script defer src="/media/sanderson-prism/fringes.js?v=2"></script>
 
 <details class="dic-math" id="fringe-estimate">
 <summary>How I estimated the load from Fig. 1</summary>
 
-[Rathi et al.](https://www.quekett.org/wp-content/uploads/2021/01/Rathi-DIC-plastic-Sanderson-prisms.pdf#page=3) plotted the intensity of the red channel across their prism. I did something similar with the green channel of Fig. 1. I corrected for perspective using the center window in the tray and the 25.4 mm width of the strip for scale, then took the median intensity over the middle 12 mm of each row. The white ticks in the green channel view mark the minima in that profile.
+[Rathi et al.](https://www.quekett.org/wp-content/uploads/2021/01/Rathi-DIC-plastic-Sanderson-prisms.pdf#page=3) plotted the intensity of the red channel across their prism. I did something similar with the green channel of Fig. 1. I corrected for perspective using the center window in the tray and the 25.4 mm width of the strip for scale, then took the median intensity over the middle 12 mm of each row. I smoothed the resulting profile with a Gaussian (σ = 0.18 mm). The white ticks in the green channel view mark the five minima.
 
-The four lower minima span about 11.65 mm, giving an average spacing of 3.88 mm over three intervals. Including the uppermost one gives 18.4 mm over four intervals, or 4.60 mm. You can see how much of a difference that one extra fringe makes by switching between the two estimates in Fig. 5.
+### Counting the fringes
 
-With a force *F* on each inner pin, the [bending moment between them](https://courses.washington.edu/mengr354/jenkins/notes/appendB.pdf#page=75) is *Fa*, where *a* = (138 − 60)/2 = 39 mm. For a strip of width *w* and thickness *t*, the second moment of area is *I* = *tw*³/12. At a distance *y* above the centerline the longitudinal stress is approximately
+The four lower minima span 11.65 mm, giving an average spacing of 3.88 mm over three intervals. Including the uppermost one gives 18.4 mm over four intervals, or 4.60 mm.
 
-<p class="dic-equation">σₓ = −Fa y / I</p>
+With a force *F* on each inner pin, the [bending moment between them](https://courses.washington.edu/mengr354/jenkins/notes/appendB.pdf#page=75) is *Fa*, where *a* = (138 − 60)/2 = 39 mm. For a strip of width *w* and thickness *t*, the second moment of area is *I* = *tw*³/12. Measuring *y* downwards from the centerline of the strip, the longitudinal stress is approximately
 
-In this part of the strip the other in-plane stresses are small. Going from one dark fringe to the next in monochromatic light requires a change in longitudinal stress of one material fringe value *f*<sub>σ</sub> divided by *t*. Substituting the fringe spacing *p* for the change in *y* gives
+<p class="dic-equation">σₓ = Fa y / I</p>
+
+In this part of the strip the other in-plane stresses are small. If all the birefringence is due to bending, the change in longitudinal stress between successive dark fringes in monochromatic light is one material fringe value *f*<sub>σ</sub> divided by *t*. Substituting the fringe spacing *p* for the change in *y* gives
 
 <p class="dic-equation">F = f<sub>σ</sub> w³ / (12 a p)</p>
 
-I used [7 MPa·mm per fringe at 546 nm](https://courses.washington.edu/mengr354/jenkins/notes/appendB.pdf#page=74), the value tabulated for PSM-1 polycarbonate. With the dimensions of my strip this works out to about 245 N·mm divided by the fringe spacing, or **63 N per pin** for the three closer intervals and **53 N per pin** for all four.
+I used [7 MPa·mm per fringe at 546 nm](https://courses.washington.edu/mengr354/jenkins/notes/appendB.pdf#page=74), the value tabulated for PSM-1 polycarbonate. With the dimensions of my strip this works out to about 245 N·mm divided by the fringe spacing. Depending on whether I count three or four gaps I get 63.1 or 53.3 N per pin. I've included both in Fig. 5 so you can see how poorly a set of equally spaced fringes fits the photograph.
 
-I haven't calibrated the sheet I bought and the green channel of my phone camera covers quite a range of wavelengths. There's also some residual stress in the strip before I even put it in the holder. The two numbers give an idea of how sensitive the estimate is to the choice of fringes.
+### Allowing for the birefringence of the unloaded strip
+
+The midpoint between the dark bands at −9.10 and +2.30 mm is 3.40 mm above the middle of the strip. I get exactly the same midpoint for the two bright bands at −7.15 and +0.35 mm. If the retardation goes through a minimum somewhere around there, I could be counting the same fringe order twice.
+
+I tried fitting the positions of the bands assuming the unloaded strip had a uniform birefringence with its axes at some angle to the length of the strip. I expressed the retardation in wavelengths (fringe order *n*) and resolved the initial birefringence into two components, *A* along the strip and *P* at 45° to it. Bending adds to the first component. In the middle of the strip this gives
+
+<p class="dic-equation">n(y) = √[(A + by)² + P²]</p>
+
+<p class="dic-equation">b = 12 a F / (f<sub>σ</sub> w³)</p>
+
+<figure class="dic-photo">
+  <a href="/media/sanderson-prism/fringe-fit.svg"><img src="/media/sanderson-prism/fringe-fit.svg" width="720" height="480" loading="lazy" alt="Green channel profile and fitted fringe order across the strip. The first and third dark bands fall on either side of the minimum and are both assigned order 2."></a>
+  <figcaption>Position measured downwards from the middle of the strip in Fig. 1. The dots mark the dark bands and the open circles the bright ones. The dashed line marks the minimum of the fitted curve.</figcaption>
+</figure>
+
+I assigned orders 2, 1, 2, 3 and 4 to the five dark bands and 2½, 1½, 1½, 2½, 3½ and 4½ to the bright ones. A least squares fit gives *A* ≈ 1.05, |*P*| ≈ 0.95 and *b* ≈ 0.304 mm⁻¹. This puts the minimum 3.44 mm above the centerline and gives an estimated 74.5 N per inner pin, which I've rounded to **75 N** in the simulator.
+
+I have no way of telling from the center window how much of the slope was there to begin with. If *A* already increased by 0.047 fringes/mm from top to bottom, for example, I'd get the same fit with only 63 N per pin. I also haven't calibrated the sheet I bought, and the green channel of my phone camera covers quite a range of wavelengths.
+
+</details>
+
+<details class="dic-math" id="fringe-simulation">
+<summary>How the simulator calculates the fringes</summary>
 
 For the full strip I used a plane stress finite element model with 0.2 mm square elements, assuming a Young's modulus of 2.3 GPa and a Poisson's ratio of 0.37. I scaled the stresses with the load and limited the color scale to ±5 MPa so the high stresses right under the pins wouldn't wash out the rest of the plot.
 
-The [stress-optic law](https://courses.washington.edu/me557/optics/photoelasticity.pdf#page=19) gives the optical path difference Γ from the two principal stresses. With the fringe value above, the stress-optic coefficient *C* = λ / *f*<sub>σ</sub> works out to 7.8 × 10⁻⁵ MPa⁻¹. For [crossed linear polarizers](https://courses.washington.edu/me354a/photoelas.pdf#page=8), with the incident intensity measured just after the first polarizer, I get
+For bending alone the [stress-optic law](https://courses.washington.edu/me557/optics/photoelasticity.pdf#page=19) gives the optical path difference Γ from the two principal stresses. At 546 nm the stress-optic coefficient *C* = λ / *f*<sub>σ</sub> works out to 7.8 × 10⁻⁵ MPa⁻¹. For [crossed linear polarizers](https://faculty.washington.edu/nsniadec/ME354/W11/photoelas.pdf#page=8), with the incident intensity measured just after the first polarizer, I get
 
 <p class="dic-equation">Γ = Ct (σ₁ − σ₂)</p>
 
 <p class="dic-equation">I<sub>out</sub> / I<sub>in</sub> = sin²(2θ) sin²(πΓ / λ)</p>
 
-Here θ is the angle between the first polarizer and a principal stress direction. Between the inner pins the principal axes are nearly parallel and perpendicular to the length of the strip. With the polarizer along the strip, sin²(2θ) is practically zero here. Further out, the principal axes turn and you can still see the fringes.
+Here θ is the angle between the first polarizer and one of the optical axes. With just the bending stress, the axes between the inner pins are nearly parallel and perpendicular to the length of the strip. If I line the polarizer up with the strip, sin²(2θ) is practically zero here. Further out, the axes turn and you can still see the fringes.
+
+To include the residual birefringence I add the two components from the fit to the contributions from the calculated stresses at each point. Taking *x* along the strip and *y* downwards, σₓ and σᵧ are the normal stresses and τₓᵧ is the shear stress. At the reference wavelength λ₀ = 546 nm the two components in fringe orders are
+
+<p class="dic-equation">u = A + t (σₓ − σᵧ) / f<sub>σ</sub></p>
+
+<p class="dic-equation">v = P + 2t τₓᵧ / f<sub>σ</sub></p>
+
+The resulting optical path difference is λ₀ √(u² + v²). With the polarizer at 45° to the strip, the factor sin²(2θ) is u² / (u² + v²). With the polarizer along the strip the numerator becomes v². This is why the middle can still transmit light at 0° with the residual birefringence switched on.
+
+The center profile alone doesn't tell me the sign of *P*. I used the sign that gave the better agreement with the fringes in the two outer windows and assumed the same initial birefringence throughout the strip. This only changes the optical calculation, so the bending stress plot stays the same.
 
 I approximated the colors with three bands centered at 620, 546 and 460 nm, keeping *C* constant. The green view compares the camera's green channel with a calculation at a single wavelength of 546 nm. Both calculations assume a single pass through the strip, as in the photograph.
+
+I fitted the positions of the bands in the green channel. You'll notice that the broad dark band in the simulation is considerably darker than in the picture. With crossed polarizers the brightness also depends on the orientation of the axes, so even the positions of the intensity minima can be a little misleading.
 
 </details>
 
@@ -189,7 +229,7 @@ Due to the [photoelastic effect](https://www.quekett.org/wp-content/uploads/2021
   <figcaption>Fig. 6. The long thin section at the front of the tray acts as a spring. The screw on the left loads it.</figcaption>
 </figure>
 
-The first screw bends the printed lever which pushes on a small rocking saddle carrying the two inner pins. Increasing the load decreases the fringe spacing and increases the shear.
+The first screw bends the printed lever which pushes on a small rocking saddle carrying the two inner pins. As I tighten the screw the fringes generally get closer together and the shear increases.
 
 I would've preferred to use a steel compression spring to apply the load to the saddle, but didn't have a suitable one lying around at the time, so I made do with a printed compliant lever. One disadvantage of this approach is that the plastic is susceptible to stress relaxation, so the shear may gradually decrease even with the adjustment screw left in the same position.
 
@@ -206,7 +246,9 @@ I would've preferred to use a steel compression spring to apply the load to the 
   <figcaption>Calculated stress in the printed lever with 58.4 N on the saddle, or 29.2 N on each inner pin. The color scale shows the larger of the two principal stresses in absolute value, averaged over neighboring elements. The load screw is on the right in this view.</figcaption>
 </figure>
 
-I looked at two loads on the saddle, 22.4 and 58.4 N. The 63 N per pin estimated from Fig. 1 would come to 126 N on the saddle, well outside either case. I wouldn't use that estimate to decide how far to turn the screw.
+I based the lever design on my 10× objective, which has a focal length of about 20 mm. For [a shear of 0.5 µm](#a-few-numbers) I'd need a splitting angle of 25 µrad. I also ran the calculation for 65 µrad, the angle Rathi et al. used for their polycarbonate prism. With my 10× objective that would give me 1.3 µm of shear. Assuming there's no residual birefringence, the two cases work out to 11.2 and 29.2 N per inner pin, or 22.4 and 58.4 N on the saddle.
+
+The estimate of 75 N per pin from Fig. 1 would put about 150 N on the saddle, well beyond either of the loads I modeled for the lever. I wouldn't use that estimate to decide how far to turn the screw.
 
 </details>
 
@@ -219,9 +261,9 @@ I looked at two loads on the saddle, 22.4 and 58.4 N. The 63 N per pin estimated
   <div class="video-links"><span>0:37 · Silent MP4</span> <a href="/media/sanderson-prism/sanderson-prism-720p.mp4" aria-label="Adjusting the load on the Sanderson prism between crossed polarizers, 720p">720p (5.7 MB)</a> <a href="/media/sanderson-prism/sanderson-prism.mp4" aria-label="Adjusting the load on the Sanderson prism between crossed polarizers, 1080p">1080p (14.6 MB)</a></div>
 </figure>
 
-For a better estimate of the splitting angle I'd repeat the test in Video 1 with monochromatic light. That way I could measure the distance between successive dark fringes at a known wavelength and [calculate the angle](#a-few-numbers) without having to know the load on the pins.
+I'd like to repeat the test in Video 1 with monochromatic light, starting with the strip unloaded. Where the fringes are evenly spaced and the optical axes stay put, I can [estimate the splitting angle](#a-few-numbers) from the spacing alone. For a more direct measurement I'd do what [Rathi et al. did](https://www.quekett.org/wp-content/uploads/2021/01/Rathi-DIC-plastic-Sanderson-prisms.pdf#page=2) and measure how far the beam moves on a detector a known distance away when I rotate the incident polarization by 90°.
 
-For the bias adjustment I move the entire prism, pins, loading mechanism and all, back and forth across the optical axis with a second screw, much as you would move a conventional DIC slider. As long as the beam passes through the central portion of the bar, the fringes move across the beam without appreciably changing their spacing. I'd set the shear first, since bending the bar can also change the bias.
+For the bias adjustment I move the entire prism, pins, loading mechanism and all, back and forth across the optical axis with a second screw, much as you would move a conventional DIC slider. Ideally the shear would stay constant as I do this. Given how much the fringe spacing varies across my strip, I'd expect the shear to change somewhat with the position of the tray, although I haven't measured by how much.
 
 <figure class="dic-photo portrait">
   <a href="/media/sanderson-prism/sliding-tray.webp"><img src="/media/sanderson-prism/sliding-tray.webp" srcset="/media/sanderson-prism/sliding-tray-small.webp 645w, /media/sanderson-prism/sliding-tray.webp 1440w" sizes="auto, min(92vw, 540px)" width="1440" height="1920" alt="View down the tube showing the four contact points, printed lever and sliding tray" loading="lazy" decoding="async"></a>
@@ -367,7 +409,9 @@ For equal beam amplitudes and crossed polarizers the intensity at the camera, as
 
 Here β is the total bias phase after the return trip. I've neglected stray light and diffraction. [Chan, Du and Chen, Eqs. 1 to 3](https://engineering.purdue.edu/QuantumOptics/publications/2023/mst_34_2_025202.pdf#page=2) use half this bias angle inside the sine.
 
-For the 20 nm step at 550 nm, Δφ is ±0.457 radians depending on which edge I'm looking at. At zero bias both edges give about 5% of maximum intensity. With 90° of bias the flat surface gives 50%, one edge gives 28% and the other 72%. In practice the two spots overlap, so even with everything in focus the image of the step will be blurred to some extent.
+For the 20 nm step at 550 nm, Δφ is ±0.457 radians depending on which edge I'm looking at. At zero bias both edges give about 5% of maximum intensity. With 90° of bias the flat surface gives 50%, one edge gives 28% and the other 72%.
+
+This assumes the two spots fall entirely on opposite sides of the step. At a shear of 0.5 µm with my 10×/0.28 objective there's quite a bit of overlap due to diffraction, even with the sample in focus. Using the [Gaussian approximation in Eqs. 4 and 5 of the same paper](https://engineering.purdue.edu/QuantumOptics/publications/2023/mst_34_2_025202.pdf#page=3) for an isolated step, I get about 38% and 62% instead.
 
 ### How far apart are the spots?
 
@@ -375,13 +419,15 @@ The [stress-optic law](https://wp.optics.arizona.edu/optomech/wp-content/uploads
 
 <p class="dic-equation">Γ = C t (σ₁ − σ₂)</p>
 
-*C* is the stress-optic coefficient and σ₁ and σ₂ are the principal stresses. What I need for the splitting angle is the rate at which Γ changes across the bar. Fortunately I can get that from the fringes without knowing *C* or the force on the pins.
+*C* is the stress-optic coefficient and σ₁ and σ₂ are the principal stresses. What I need for the splitting angle is the rate at which Γ changes across the bar.
 
-Going from one dark fringe to the next in a single pass changes Γ by one wavelength. If the centers of the fringes are a distance *p* apart, the [small angle between the wavefronts](https://physics.byu.edu/docs/publication/461#page=2) is α ≈ λ / p in air. An objective of focal length *f* turns that angle into a [separation at the sample](https://engineering.purdue.edu/QuantumOptics/publications/2023/mst_34_2_025202.pdf#page=2) of
+If the axes stay fixed and the optical path difference varies linearly across the beam, two successive dark fringes in monochromatic light differ by one wavelength in a single pass. For a fringe spacing *p*, the [small angle between the wavefronts](https://physics.byu.edu/docs/publication/461#page=2) is then α ≈ λ / p in air. An objective of focal length *f* turns that angle into a [separation at the sample](https://engineering.purdue.edu/QuantumOptics/publications/2023/mst_34_2_025202.pdf#page=2) of
 
 <p class="dic-equation">s ≈ f α ≈ f λ / p</p>
 
-My 10×/0.28 objective is marked for a 200 mm tube lens, so *f* is about 200 mm / 10 = 20 mm. For a shear of 0.5 µm I'd need a splitting angle of 25 µrad, corresponding to a fringe spacing of 22 mm at 550 nm, or almost the full width of the strip. I've used 0.5 µm as an example here, as the actual shear in the pictures above is unknown.
+My 10×/0.28 objective is marked for a 200 mm tube lens, so *f* is about 200 mm / 10 = 20 mm. For a shear of 0.5 µm I'd need a splitting angle of 25 µrad, corresponding to a fringe spacing of 22 mm at 550 nm, or almost the full width of the strip.
+
+In the [fit to Fig. 1](#fringe-estimate) the slope of the fringe order goes through zero and changes sign within the 15 mm circle I allowed for the beam. The axes also rotate, so I wouldn't assign a single splitting angle to the whole aperture from that picture. I don't know the actual shear in the micrographs above.
 
 </details>
 
